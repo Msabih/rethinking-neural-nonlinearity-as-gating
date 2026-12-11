@@ -1,0 +1,122 @@
+[workspace]
+name = "tg-gating"
+description = "Code for 'Rethinking Neural Nonlinearity as Gating' (NeurIPS 2026)"
+version = "0.1.0"
+authors = ["Muhammad Sabih", "Frank Hannig", "Jürgen Teich"]
+channels = ["conda-forge", "pytorch", "nvidia"]
+platforms = ["linux-64"]
+
+# ────────────────────────────────────────────────────────────────────────────
+# Dependencies
+# ────────────────────────────────────────────────────────────────────────────
+
+[dependencies]
+python = "3.11.*"
+pip = "*"
+numpy = "*"
+scipy = "*"
+tqdm = "*"
+
+# Core. The paper's results were produced with PyTorch 2.10 (CUDA 12.8).
+[pypi-dependencies]
+torch = ">=2.10"
+torchvision = "*"
+torchaudio = "*"
+triton = ">=3.0"
+
+# Vision conversion table
+timm = "*"
+
+# LLM PPL conversion table
+transformers = ">=5.0"
+datasets = "*"
+sentencepiece = "*"
+tokenizers = "*"
+
+# DeepSpeech2 / AN4 (Fig. 3c): required by the deepspeech.pytorch upstream that
+# experiments/fig3c_ds2_an4/train.py imports (see its README).
+librosa = "*"
+omegaconf = "*"
+sox = "*"
+soundfile = "*"
+# torchaudio >= 2.11 routes torchaudio.load() through TorchCodec.
+torchcodec = "*"
+matplotlib = "*"
+hydra-core = "*"
+levenshtein = "*"
+torchmetrics = "*"
+pytorch-lightning = "*"
+
+# MambaMIM (dataset I/O only — the CUDA kernels live in the `mamba` env below)
+nibabel = "*"
+
+
+# ── Optional `mamba` environment (Fig. 3(d), MambaMIM bar) ──────
+# mamba-ssm and causal-conv1d ship as sdists that compile CUDA kernels against
+# the *already installed* torch, so they cannot be resolved in an isolated
+# build env and they cannot be part of the default environment without making
+# `pixi install` depend on a working nvcc toolchain. They are split out:
+#
+#     pixi install -e mamba      # only if you are running panel (d) bar 4
+#     pixi run -e mamba python experiments/fig3d_mambamim/train.py ...
+#
+# Everything else runs in the default environment and needs no compiler.
+[feature.mamba.pypi-dependencies]
+mamba-ssm = "*"
+causal-conv1d = "*"
+# Required by the MambaMIM upstream clone (external/MambaMIM), not by any code
+# in this submission — hymamba.py pulls monai's UnetrUpBlock, and MambaMIM's
+# own entrypoints pull cv2/pytz/tap. Headless OpenCV avoids a libGL dependency.
+monai = "*"
+opencv-python-headless = "*"
+pytz = "*"
+typed-argument-parser = "*"
+
+[feature.mamba.dependencies]
+setuptools = "*"
+wheel = "*"
+packaging = "*"
+ninja = "*"
+# mamba-ssm compiles against the installed torch; torch.utils.cpp_extension
+# rejects a CUDA major-version mismatch, so the env ships its own toolkit.
+# Match it to the CUDA major version of your torch wheel.
+cuda-toolkit = "13.*"
+
+[feature.mamba.activation.env]
+# Point the builds at the toolkit inside the env rather than a system CUDA.
+CUDA_HOME = "$CONDA_PREFIX"
+CUDA_PATH = "$CONDA_PREFIX"
+
+[feature.mamba.pypi-options]
+no-build-isolation = ["mamba-ssm", "causal-conv1d"]
+
+[environments]
+default = { solve-group = "main" }
+mamba = { features = ["mamba"], solve-group = "main" }
+
+# ────────────────────────────────────────────────────────────────────────────
+# Tasks — `pixi run <task>`
+# ────────────────────────────────────────────────────────────────────────────
+
+[tasks]
+# Every task is a thin alias for reproduce.py; run `pixi run list` for the overview.
+list    = "python reproduce.py"
+smoke   = "python reproduce.py smoke"
+all     = "python reproduce.py all"
+fig3    = "python reproduce.py fig3"
+figures = "python scripts/make_figures.py"
+verify  = "python scripts/verify_reproduction.py"
+download-checkpoints = "python scripts/download_checkpoints.py"
+
+fig3a-eval  = "python reproduce.py fig3a --eval"
+fig3a-train = "python reproduce.py fig3a --train"
+fig3b-eval  = "python reproduce.py fig3b --eval"
+fig3b-train = "python reproduce.py fig3b --train"
+fig3c-manifests = "python experiments/fig3c_ds2_an4/make_manifests.py"
+fig3c-eval  = "python reproduce.py fig3c --eval"
+fig3c-train = "python reproduce.py fig3c --train"
+fig3d-train = "python reproduce.py fig3d --train"
+table4      = "python reproduce.py table4 --eval"
+table5      = "python reproduce.py table5"
+table5-train = "python reproduce.py table5 --train"
+table6      = "python reproduce.py table6 --eval"

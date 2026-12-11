@@ -1,0 +1,168 @@
+{
+  "model": "resnet50",
+  "dataset": "imagenet",
+  "source": "torchvision",
+  "baseline_accuracy": 0.80346,
+  "tgl_accuracy": 0.80346,
+  "delta_accuracy": 0.0,
+  "delta_accuracy_pct": 0.0,
+  "num_samples": 50000,
+  "baseline_time": 3424.2510316371918,
+  "tgl_time": 1741.8936190605164,
+  "conversion_stats": {
+    "num_activations_replaced": 17,
+    "activation_breakdown": {
+      "ReLU": 17
+    },
+    "layer_names": [
+      "relu",
+      "layer1.0.relu",
+      "layer1.1.relu",
+      "layer1.2.relu",
+      "layer2.0.relu",
+      "layer2.1.relu",
+      "layer2.2.relu",
+      "layer2.3.relu",
+      "layer3.0.relu",
+      "layer3.1.relu",
+      "layer3.2.relu",
+      "layer3.3.relu",
+      "layer3.4.relu",
+      "layer3.5.relu",
+      "layer4.0.relu",
+      "layer4.1.relu",
+      "layer4.2.relu"
+    ],
+    "configs_used": [
+      {
+        "name": "relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer1.0.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer1.1.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer1.2.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer2.0.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer2.1.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer2.2.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer2.3.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.0.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.1.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.2.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.3.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.4.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer3.5.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer4.0.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer4.1.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      },
+      {
+        "name": "layer4.2.relu",
+        "original": "ReLU",
+        "K": 2,
+        "mode": "hard",
+        "activation_type": "relu"
+      }
+    ]
+  },
+  "functional_verification": {
+    "max_error": 0.0,
+    "mean_error": 0.0,
+    "rms_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true,
+    "threshold": 0.001
+  },
+  "status": "\u2705 PASS",
+  "device": "cuda"
+}

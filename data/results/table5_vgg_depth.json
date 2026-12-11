@@ -1,0 +1,706 @@
+{
+  "description": "Table 5 (left): VGG-BN depth scan on CIFAR-10 (no residual connections), ReLU vs TG_W K=2, 3 seeds. The width-128 ReLU runs are included for reference.",
+  "dataset": {
+    "name": "CIFAR-10",
+    "train": 50000,
+    "test": 10000,
+    "extra_data": "none"
+  },
+  "architecture": {
+    "family": "plain VGG-style CNN, BatchNorm, NON-residual (no skip connections)",
+    "uniform_width": 32,
+    "why_uniform": "the standard VGG11/13/16 channel schedule confounds depth with width (VGG11 9.23M -> VGG13 9.41M adds 2% for two layers, then VGG13 -> VGG16 adds 56%), making 'depth d vs d-prime at comparable parameters' uninterpretable. Constant width makes parameters linear in depth and permits single-layer depth resolution.",
+    "why_width_32": "at width 128 this architecture saturates on CIFAR-10 (94.08-94.60% across depths 12-16), so depth adds little and TG_W was not ahead at matched depth there; width 32 (about 66K parameters at depth 8) is the capacity-limited regime where Fig. 3(a) shows the TG gap.",
+    "baseline_block": "Conv2d(3x3, bias=False) -> BatchNorm2d -> ReLU",
+    "tgw_block": "KBranchConv2d(3x3, K=2, per_channel) -> BatchNorm2d  (the K-branch gating ABSORBS the activation, exactly as models/resnet_tgl.py TGLBasicBlock does)",
+    "stem": "plain Conv2d + ReLU in BOTH arms (ResNetTGL does the same: K-branch gating on a 3-channel input buys nothing)",
+    "downsampling": "4 x MaxPool2d(2,2) at evenly spread conv indices -> 32 -> 16 -> 8 -> 4 -> 2, then global average pool",
+    "head": "Linear(32, 10)",
+    "per_depth": {
+      "6": {
+        "n_conv": 6,
+        "pools_after_conv": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "relu_params": 47658,
+        "tgw_params": 94058
+      },
+      "8": {
+        "n_conv": 8,
+        "pools_after_conv": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "relu_params": 66218,
+        "tgw_params": 131178
+      },
+      "10": {
+        "n_conv": 10,
+        "pools_after_conv": [
+          3,
+          5,
+          8,
+          10
+        ],
+        "relu_params": 84778,
+        "tgw_params": 168298
+      },
+      "12": {
+        "n_conv": 12,
+        "pools_after_conv": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "relu_params": 103338,
+        "tgw_params": 205418
+      },
+      "14": {
+        "n_conv": 14,
+        "pools_after_conv": [
+          4,
+          7,
+          11,
+          14
+        ],
+        "relu_params": 121898,
+        "tgw_params": 242538
+      },
+      "16": {
+        "n_conv": 16,
+        "pools_after_conv": [
+          4,
+          8,
+          12,
+          16
+        ],
+        "relu_params": 140458,
+        "tgw_params": 279658
+      }
+    }
+  },
+  "hyperparameters": {
+    "source": "experiments/fig3b_resnet_depth/train.py (Fig. 3(b) recipe, unchanged)",
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "lr": 0.1,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineAnnealingLR(T_max=epochs)",
+    "epochs": 200,
+    "batch_size": 128,
+    "loss": "CrossEntropyLoss",
+    "gate_lr_scale": 0.01,
+    "gate_lr": 0.001,
+    "gate_weight_decay": 0.0,
+    "gate_params": "theta, log_tau (excluded from weight decay -- do not regularise the gating toward zero)",
+    "tau_init": 1.0,
+    "K": 2,
+    "gating_mode": "per_channel",
+    "amp": "torch.amp.autocast('cuda') + GradScaler",
+    "torch_compile": false,
+    "cudnn_benchmark": true,
+    "augmentation": [
+      "RandomCrop(32, padding=4)",
+      "RandomHorizontalFlip"
+    ],
+    "normalization": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.2023,
+        0.1994,
+        0.201
+      ]
+    },
+    "dataloader": {
+      "num_workers": 4,
+      "pin_memory": true,
+      "drop_last_train": true
+    },
+    "seeds": [
+      42,
+      1337,
+      2024
+    ],
+    "metric": "best test top-1 accuracy (%) over the 200 epochs"
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "python": "3.11"
+  },
+  "table": {
+    "6": {
+      "depth": 6,
+      "relu_params": 47658,
+      "tgw_params": 94058,
+      "relu": {
+        "per_seed": {
+          "42": 87.26,
+          "1337": 87.1,
+          "2024": 87.22
+        },
+        "mean": 87.193,
+        "std": 0.083,
+        "n": 3
+      },
+      "tgw": {
+        "per_seed": {
+          "42": 89.14,
+          "1337": 88.61,
+          "2024": 88.56
+        },
+        "mean": 88.77,
+        "std": 0.321,
+        "n": 3
+      },
+      "gap": 1.577,
+      "complete_n3": true
+    },
+    "8": {
+      "depth": 8,
+      "relu_params": 66218,
+      "tgw_params": 131178,
+      "relu": {
+        "per_seed": {
+          "42": 88.73,
+          "1337": 88.85,
+          "2024": 88.64
+        },
+        "mean": 88.74,
+        "std": 0.105,
+        "n": 3
+      },
+      "tgw": {
+        "per_seed": {
+          "42": 90.0,
+          "1337": 89.89,
+          "2024": 90.01
+        },
+        "mean": 89.967,
+        "std": 0.067,
+        "n": 3
+      },
+      "gap": 1.227,
+      "complete_n3": true
+    },
+    "10": {
+      "depth": 10,
+      "relu_params": 84778,
+      "tgw_params": 168298,
+      "relu": {
+        "per_seed": {
+          "42": 89.76,
+          "1337": 89.47,
+          "2024": 89.75
+        },
+        "mean": 89.66,
+        "std": 0.165,
+        "n": 3
+      },
+      "tgw": {
+        "per_seed": {
+          "42": 90.82,
+          "1337": 91.13,
+          "2024": 90.92
+        },
+        "mean": 90.957,
+        "std": 0.158,
+        "n": 3
+      },
+      "gap": 1.297,
+      "complete_n3": true
+    },
+    "12": {
+      "depth": 12,
+      "relu_params": 103338,
+      "tgw_params": 205418,
+      "relu": {
+        "per_seed": {
+          "42": 90.25,
+          "1337": 90.12,
+          "2024": 90.39
+        },
+        "mean": 90.253,
+        "std": 0.135,
+        "n": 3
+      },
+      "tgw": {
+        "per_seed": {
+          "42": 91.33,
+          "1337": 91.35,
+          "2024": 91.53
+        },
+        "mean": 91.403,
+        "std": 0.11,
+        "n": 3
+      },
+      "gap": 1.15,
+      "complete_n3": true
+    },
+    "14": {
+      "depth": 14,
+      "relu_params": 121898,
+      "tgw_params": null,
+      "relu": {
+        "per_seed": {
+          "42": 90.61,
+          "1337": 90.69,
+          "2024": 90.09
+        },
+        "mean": 90.463,
+        "std": 0.326,
+        "n": 3
+      },
+      "tgw": null
+    },
+    "16": {
+      "depth": 16,
+      "relu_params": 140458,
+      "tgw_params": null,
+      "relu": {
+        "per_seed": {
+          "42": 90.83,
+          "1337": 90.51,
+          "2024": 90.8
+        },
+        "mean": 90.713,
+        "std": 0.177,
+        "n": 3
+      },
+      "tgw": null
+    }
+  },
+  "depth_reduction_crossings": [
+    {
+      "tgw_depth": 6,
+      "tgw_acc": 88.77,
+      "deepest_relu_matched": 8,
+      "relu_acc": 88.74,
+      "layers_saved": 2,
+      "param_ratio": 1.42
+    },
+    {
+      "tgw_depth": 8,
+      "tgw_acc": 89.967,
+      "deepest_relu_matched": 10,
+      "relu_acc": 89.66,
+      "layers_saved": 2,
+      "param_ratio": 1.547
+    },
+    {
+      "tgw_depth": 10,
+      "tgw_acc": 90.957,
+      "deepest_relu_matched": 16,
+      "relu_acc": 90.713,
+      "layers_saved": 6,
+      "param_ratio": 1.198
+    },
+    {
+      "tgw_depth": 12,
+      "tgw_acc": 91.403,
+      "deepest_relu_matched": 16,
+      "relu_acc": 90.713,
+      "layers_saved": 4,
+      "param_ratio": 1.462
+    }
+  ],
+  "per_epoch_traces": "each entry of `runs` carries a `history` list with one record per epoch",
+  "runs": {
+    "w32_d6_relu_s42": {
+      "width": 32,
+      "depth": 6,
+      "arm": "relu",
+      "seed": 42,
+      "params": 47658,
+      "best_test_acc": 87.26,
+      "final_test_acc": 87.23,
+      "epochs": 200,
+      "minutes": 50.5
+    },
+    "w32_d6_relu_s1337": {
+      "width": 32,
+      "depth": 6,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 47658,
+      "best_test_acc": 87.1,
+      "final_test_acc": 87.0,
+      "epochs": 200,
+      "minutes": 53.4
+    },
+    "w32_d6_relu_s2024": {
+      "width": 32,
+      "depth": 6,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 47658,
+      "best_test_acc": 87.22,
+      "final_test_acc": 87.12,
+      "epochs": 200,
+      "minutes": 52.7
+    },
+    "w32_d6_tgw_s42": {
+      "width": 32,
+      "depth": 6,
+      "arm": "tgw",
+      "seed": 42,
+      "params": 94058,
+      "best_test_acc": 89.14,
+      "final_test_acc": 89.11,
+      "epochs": 200,
+      "minutes": 69.1
+    },
+    "w32_d6_tgw_s1337": {
+      "width": 32,
+      "depth": 6,
+      "arm": "tgw",
+      "seed": 1337,
+      "params": 94058,
+      "best_test_acc": 88.61,
+      "final_test_acc": 88.58,
+      "epochs": 200,
+      "minutes": 131.2
+    },
+    "w32_d6_tgw_s2024": {
+      "width": 32,
+      "depth": 6,
+      "arm": "tgw",
+      "seed": 2024,
+      "params": 94058,
+      "best_test_acc": 88.56,
+      "final_test_acc": 88.47,
+      "epochs": 200,
+      "minutes": 131.8
+    },
+    "w32_d8_relu_s42": {
+      "width": 32,
+      "depth": 8,
+      "arm": "relu",
+      "seed": 42,
+      "params": 66218,
+      "best_test_acc": 88.73,
+      "final_test_acc": 88.73,
+      "epochs": 200,
+      "minutes": 96.2
+    },
+    "w32_d8_relu_s1337": {
+      "width": 32,
+      "depth": 8,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 66218,
+      "best_test_acc": 88.85,
+      "final_test_acc": 88.79,
+      "epochs": 200,
+      "minutes": 57.2
+    },
+    "w32_d8_relu_s2024": {
+      "width": 32,
+      "depth": 8,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 66218,
+      "best_test_acc": 88.64,
+      "final_test_acc": 88.49,
+      "epochs": 200,
+      "minutes": 57.2
+    },
+    "w32_d8_tgw_s42": {
+      "width": 32,
+      "depth": 8,
+      "arm": "tgw",
+      "seed": 42,
+      "params": 131178,
+      "best_test_acc": 90.0,
+      "final_test_acc": 89.86,
+      "epochs": 200,
+      "minutes": 116.5
+    },
+    "w32_d8_tgw_s1337": {
+      "width": 32,
+      "depth": 8,
+      "arm": "tgw",
+      "seed": 1337,
+      "params": 131178,
+      "best_test_acc": 89.89,
+      "final_test_acc": 89.7,
+      "epochs": 200,
+      "minutes": 134.2
+    },
+    "w32_d8_tgw_s2024": {
+      "width": 32,
+      "depth": 8,
+      "arm": "tgw",
+      "seed": 2024,
+      "params": 131178,
+      "best_test_acc": 90.01,
+      "final_test_acc": 89.91,
+      "epochs": 200,
+      "minutes": 134.3
+    },
+    "w32_d10_relu_s42": {
+      "width": 32,
+      "depth": 10,
+      "arm": "relu",
+      "seed": 42,
+      "params": 84778,
+      "best_test_acc": 89.76,
+      "final_test_acc": 89.74,
+      "epochs": 200,
+      "minutes": 58.9
+    },
+    "w32_d10_relu_s1337": {
+      "width": 32,
+      "depth": 10,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 84778,
+      "best_test_acc": 89.47,
+      "final_test_acc": 89.35,
+      "epochs": 200,
+      "minutes": 61.3
+    },
+    "w32_d10_relu_s2024": {
+      "width": 32,
+      "depth": 10,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 84778,
+      "best_test_acc": 89.75,
+      "final_test_acc": 89.69,
+      "epochs": 200,
+      "minutes": 60.8
+    },
+    "w32_d10_tgw_s42": {
+      "width": 32,
+      "depth": 10,
+      "arm": "tgw",
+      "seed": 42,
+      "params": 168298,
+      "best_test_acc": 90.82,
+      "final_test_acc": 90.76,
+      "epochs": 200,
+      "minutes": 86.6
+    },
+    "w32_d10_tgw_s1337": {
+      "width": 32,
+      "depth": 10,
+      "arm": "tgw",
+      "seed": 1337,
+      "params": 168298,
+      "best_test_acc": 91.13,
+      "final_test_acc": 90.97,
+      "epochs": 200,
+      "minutes": 139.7
+    },
+    "w32_d10_tgw_s2024": {
+      "width": 32,
+      "depth": 10,
+      "arm": "tgw",
+      "seed": 2024,
+      "params": 168298,
+      "best_test_acc": 90.92,
+      "final_test_acc": 90.9,
+      "epochs": 200,
+      "minutes": 140.3
+    },
+    "w32_d12_relu_s42": {
+      "width": 32,
+      "depth": 12,
+      "arm": "relu",
+      "seed": 42,
+      "params": 103338,
+      "best_test_acc": 90.25,
+      "final_test_acc": 90.17,
+      "epochs": 200,
+      "minutes": 102.0
+    },
+    "w32_d12_relu_s1337": {
+      "width": 32,
+      "depth": 12,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 103338,
+      "best_test_acc": 90.12,
+      "final_test_acc": 89.97,
+      "epochs": 200,
+      "minutes": 125.3
+    },
+    "w32_d12_relu_s2024": {
+      "width": 32,
+      "depth": 12,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 103338,
+      "best_test_acc": 90.39,
+      "final_test_acc": 90.25,
+      "epochs": 200,
+      "minutes": 126.8
+    },
+    "w32_d12_tgw_s42": {
+      "width": 32,
+      "depth": 12,
+      "arm": "tgw",
+      "seed": 42,
+      "params": 205418,
+      "best_test_acc": 91.33,
+      "final_test_acc": 91.22,
+      "epochs": 200,
+      "minutes": 95.7
+    },
+    "w32_d12_tgw_s1337": {
+      "width": 32,
+      "depth": 12,
+      "arm": "tgw",
+      "seed": 1337,
+      "params": 205418,
+      "best_test_acc": 91.35,
+      "final_test_acc": 91.29,
+      "epochs": 200,
+      "minutes": 131.1
+    },
+    "w32_d12_tgw_s2024": {
+      "width": 32,
+      "depth": 12,
+      "arm": "tgw",
+      "seed": 2024,
+      "params": 205418,
+      "best_test_acc": 91.53,
+      "final_test_acc": 91.46,
+      "epochs": 200,
+      "minutes": 137.8
+    },
+    "w32_d14_relu_s42": {
+      "width": 32,
+      "depth": 14,
+      "arm": "relu",
+      "seed": 42,
+      "params": 121898,
+      "best_test_acc": 90.61,
+      "final_test_acc": 90.55,
+      "epochs": 200,
+      "minutes": 64.9
+    },
+    "w32_d14_relu_s1337": {
+      "width": 32,
+      "depth": 14,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 121898,
+      "best_test_acc": 90.69,
+      "final_test_acc": 90.59,
+      "epochs": 200,
+      "minutes": 66.5
+    },
+    "w32_d14_relu_s2024": {
+      "width": 32,
+      "depth": 14,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 121898,
+      "best_test_acc": 90.09,
+      "final_test_acc": 89.94,
+      "epochs": 200,
+      "minutes": 90.0
+    },
+    "w32_d16_relu_s42": {
+      "width": 32,
+      "depth": 16,
+      "arm": "relu",
+      "seed": 42,
+      "params": 140458,
+      "best_test_acc": 90.83,
+      "final_test_acc": 90.76,
+      "epochs": 200,
+      "minutes": 66.2
+    },
+    "w32_d16_relu_s1337": {
+      "width": 32,
+      "depth": 16,
+      "arm": "relu",
+      "seed": 1337,
+      "params": 140458,
+      "best_test_acc": 90.51,
+      "final_test_acc": 90.37,
+      "epochs": 200,
+      "minutes": 67.9
+    },
+    "w32_d16_relu_s2024": {
+      "width": 32,
+      "depth": 16,
+      "arm": "relu",
+      "seed": 2024,
+      "params": 140458,
+      "best_test_acc": 90.8,
+      "final_test_acc": 90.68,
+      "epochs": 200,
+      "minutes": 68.6
+    },
+    "w128_d12_relu_s42": {
+      "width": 128,
+      "depth": 12,
+      "arm": "relu",
+      "seed": 42,
+      "params": 1629834,
+      "best_test_acc": 94.08,
+      "final_test_acc": 93.92,
+      "epochs": 200,
+      "minutes": 163.7
+    },
+    "w128_d13_relu_s42": {
+      "width": 128,
+      "depth": 13,
+      "arm": "relu",
+      "seed": 42,
+      "params": 1777546,
+      "best_test_acc": 94.17,
+      "final_test_acc": 94.14,
+      "epochs": 200,
+      "minutes": 167.1
+    },
+    "w128_d14_relu_s42": {
+      "width": 128,
+      "depth": 14,
+      "arm": "relu",
+      "seed": 42,
+      "params": 1925258,
+      "best_test_acc": 94.13,
+      "final_test_acc": 94.03,
+      "epochs": 200,
+      "minutes": 110.5
+    },
+    "w128_d15_relu_s42": {
+      "width": 128,
+      "depth": 15,
+      "arm": "relu",
+      "seed": 42,
+      "params": 2072970,
+      "best_test_acc": 94.19,
+      "final_test_acc": 94.17,
+      "epochs": 200,
+      "minutes": 97.1
+    },
+    "w128_d16_relu_s42": {
+      "width": 128,
+      "depth": 16,
+      "arm": "relu",
+      "seed": 42,
+      "params": 2220682,
+      "best_test_acc": 94.6,
+      "final_test_acc": 94.53,
+      "epochs": 200,
+      "minutes": 97.6
+    }
+  }
+}

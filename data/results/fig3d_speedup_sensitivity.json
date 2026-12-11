@@ -1,0 +1,909 @@
+{
+  "description": "App. D sensitivity of the Fig. 3(d) speedup: the 9 combinations of smoothing window {1, 3, 5} x baseline converged level {mean of the last 4, 6, 8 evals}; per pair, cell and seed. Smoothing here is a trailing rolling mean (shrinking window at the start) and the converged level is taken from the smoothed baseline curve.",
+  "paper_metric_definition": "speedup = T_base / T_TGL, where T is the first eval step at which the rolling-3-smoothed metric crosses the baseline's converged level (mean of its last 6 evals); >= for accuracy/Dice, <= for WER.",
+  "source_files": [
+    "data/results/fig3d_speedup.json"
+  ],
+  "robustness_grid": {
+    "cifar10_tgk2_c2neg_vs_silu": {
+      "cells": {
+        "window1_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8666666666666667,
+              "t_baseline": 28,
+              "t_recipe": 15,
+              "level": 0.876325
+            },
+            "1": {
+              "speedup": 2.090909090909091,
+              "t_baseline": 23,
+              "t_recipe": 11,
+              "level": 0.871725
+            },
+            "2": {
+              "speedup": 2.4166666666666665,
+              "t_baseline": 29,
+              "t_recipe": 12,
+              "level": 0.876925
+            }
+          },
+          "mean": 2.124747474747475
+        },
+        "window1_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8666666666666667,
+              "t_baseline": 28,
+              "t_recipe": 15,
+              "level": 0.8751166666666667
+            },
+            "1": {
+              "speedup": 1.9166666666666667,
+              "t_baseline": 23,
+              "t_recipe": 12,
+              "level": 0.8733
+            },
+            "2": {
+              "speedup": 1.8333333333333333,
+              "t_baseline": 22,
+              "t_recipe": 12,
+              "level": 0.8742333333333333
+            }
+          },
+          "mean": 1.8722222222222225
+        },
+        "window1_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.5333333333333334,
+              "t_baseline": 23,
+              "t_recipe": 15,
+              "level": 0.8741
+            },
+            "1": {
+              "speedup": 1.9166666666666667,
+              "t_baseline": 23,
+              "t_recipe": 12,
+              "level": 0.873075
+            },
+            "2": {
+              "speedup": 2.0,
+              "t_baseline": 22,
+              "t_recipe": 11,
+              "level": 0.8732
+            }
+          },
+          "mean": 1.8166666666666667
+        },
+        "window3_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8125,
+              "t_baseline": 29,
+              "t_recipe": 16,
+              "level": 0.8752333333333333
+            },
+            "1": {
+              "speedup": 2.0,
+              "t_baseline": 26,
+              "t_recipe": 13,
+              "level": 0.8733333333333333
+            },
+            "2": {
+              "speedup": 2.230769230769231,
+              "t_baseline": 29,
+              "t_recipe": 13,
+              "level": 0.8754333333333333
+            }
+          },
+          "mean": 2.014423076923077
+        },
+        "window3_last6": {
+          "is_paper_default": true,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8666666666666667,
+              "t_baseline": 28,
+              "t_recipe": 15,
+              "level": 0.873788888888889
+            },
+            "1": {
+              "speedup": 2.0,
+              "t_baseline": 26,
+              "t_recipe": 13,
+              "level": 0.873338888888889
+            },
+            "2": {
+              "speedup": 2.1538461538461537,
+              "t_baseline": 28,
+              "t_recipe": 13,
+              "level": 0.8731944444444445
+            }
+          },
+          "mean": 2.006837606837607
+        },
+        "window3_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.5333333333333334,
+              "t_baseline": 23,
+              "t_recipe": 15,
+              "level": 0.8734791666666667
+            },
+            "1": {
+              "speedup": 1.9230769230769231,
+              "t_baseline": 25,
+              "t_recipe": 13,
+              "level": 0.8726708333333334
+            },
+            "2": {
+              "speedup": 2.1538461538461537,
+              "t_baseline": 28,
+              "t_recipe": 13,
+              "level": 0.87285
+            }
+          },
+          "mean": 1.8700854700854699
+        },
+        "window5_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8125,
+              "t_baseline": 29,
+              "t_recipe": 16,
+              "level": 0.8737950000000001
+            },
+            "1": {
+              "speedup": 1.8,
+              "t_baseline": 27,
+              "t_recipe": 15,
+              "level": 0.87354
+            },
+            "2": {
+              "speedup": 1.9333333333333333,
+              "t_baseline": 29,
+              "t_recipe": 15,
+              "level": 0.87335
+            }
+          },
+          "mean": 1.8486111111111112
+        },
+        "window5_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8125,
+              "t_baseline": 29,
+              "t_recipe": 16,
+              "level": 0.87315
+            },
+            "1": {
+              "speedup": 1.7333333333333334,
+              "t_baseline": 26,
+              "t_recipe": 15,
+              "level": 0.8730033333333335
+            },
+            "2": {
+              "speedup": 1.9333333333333333,
+              "t_baseline": 29,
+              "t_recipe": 15,
+              "level": 0.8723333333333333
+            }
+          },
+          "mean": 1.826388888888889
+        },
+        "window5_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8125,
+              "t_baseline": 29,
+              "t_recipe": 16,
+              "level": 0.8727725000000001
+            },
+            "1": {
+              "speedup": 1.7333333333333334,
+              "t_baseline": 26,
+              "t_recipe": 15,
+              "level": 0.8717075000000001
+            },
+            "2": {
+              "speedup": 1.9333333333333333,
+              "t_baseline": 29,
+              "t_recipe": 15,
+              "level": 0.8721949999999999
+            }
+          },
+          "mean": 1.826388888888889
+        }
+      },
+      "grid_min_mean": 1.8166666666666667,
+      "grid_max_mean": 2.124747474747475,
+      "paper_default_mean": 2.006837606837607,
+      "any_cell_below_1x": false,
+      "ranking_flips": false
+    },
+    "cifar100_tgk2_c2neg_vs_gelu": {
+      "cells": {
+        "window1_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.2,
+              "t_baseline": 12,
+              "t_recipe": 10,
+              "level": 0.584425
+            },
+            "1": {
+              "speedup": 1.4,
+              "t_baseline": 14,
+              "t_recipe": 10,
+              "level": 0.5885
+            },
+            "2": {
+              "speedup": 2.1,
+              "t_baseline": 21,
+              "t_recipe": 10,
+              "level": 0.5874
+            }
+          },
+          "mean": 1.5666666666666667
+        },
+        "window1_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.4,
+              "t_baseline": 14,
+              "t_recipe": 10,
+              "level": 0.58565
+            },
+            "1": {
+              "speedup": 1.4,
+              "t_baseline": 14,
+              "t_recipe": 10,
+              "level": 0.5887
+            },
+            "2": {
+              "speedup": 2.3333333333333335,
+              "t_baseline": 21,
+              "t_recipe": 9,
+              "level": 0.5861666666666666
+            }
+          },
+          "mean": 1.711111111111111
+        },
+        "window1_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.4,
+              "t_baseline": 14,
+              "t_recipe": 10,
+              "level": 0.5862375
+            },
+            "1": {
+              "speedup": 1.4,
+              "t_baseline": 14,
+              "t_recipe": 10,
+              "level": 0.588875
+            },
+            "2": {
+              "speedup": 2.3333333333333335,
+              "t_baseline": 21,
+              "t_recipe": 9,
+              "level": 0.5865625
+            }
+          },
+          "mean": 1.711111111111111
+        },
+        "window3_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.7272727272727273,
+              "t_baseline": 19,
+              "t_recipe": 11,
+              "level": 0.5862
+            },
+            "1": {
+              "speedup": 2.090909090909091,
+              "t_baseline": 23,
+              "t_recipe": 11,
+              "level": 0.5894166666666667
+            },
+            "2": {
+              "speedup": 2.0,
+              "t_baseline": 22,
+              "t_recipe": 11,
+              "level": 0.5871416666666667
+            }
+          },
+          "mean": 1.9393939393939394
+        },
+        "window3_last6": {
+          "is_paper_default": true,
+          "per_seed": {
+            "0": {
+              "speedup": 1.7272727272727273,
+              "t_baseline": 19,
+              "t_recipe": 11,
+              "level": 0.5868277777777777
+            },
+            "1": {
+              "speedup": 2.090909090909091,
+              "t_baseline": 23,
+              "t_recipe": 11,
+              "level": 0.5897166666666668
+            },
+            "2": {
+              "speedup": 2.0,
+              "t_baseline": 22,
+              "t_recipe": 11,
+              "level": 0.5867055555555556
+            }
+          },
+          "mean": 1.9393939393939394
+        },
+        "window3_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.7272727272727273,
+              "t_baseline": 19,
+              "t_recipe": 11,
+              "level": 0.5871208333333333
+            },
+            "1": {
+              "speedup": 2.090909090909091,
+              "t_baseline": 23,
+              "t_recipe": 11,
+              "level": 0.5896416666666667
+            },
+            "2": {
+              "speedup": 2.0,
+              "t_baseline": 22,
+              "t_recipe": 11,
+              "level": 0.5869708333333333
+            }
+          },
+          "mean": 1.9393939393939394
+        },
+        "window5_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.8333333333333333,
+              "t_baseline": 22,
+              "t_recipe": 12,
+              "level": 0.586815
+            },
+            "1": {
+              "speedup": 2.0833333333333335,
+              "t_baseline": 25,
+              "t_recipe": 12,
+              "level": 0.5894250000000001
+            },
+            "2": {
+              "speedup": 1.9166666666666667,
+              "t_baseline": 23,
+              "t_recipe": 12,
+              "level": 0.5865
+            }
+          },
+          "mean": 1.9444444444444446
+        },
+        "window5_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 2.0833333333333335,
+              "t_baseline": 25,
+              "t_recipe": 12,
+              "level": 0.5872266666666667
+            },
+            "1": {
+              "speedup": 2.0833333333333335,
+              "t_baseline": 25,
+              "t_recipe": 12,
+              "level": 0.5896033333333334
+            },
+            "2": {
+              "speedup": 1.9166666666666667,
+              "t_baseline": 23,
+              "t_recipe": 12,
+              "level": 0.5865366666666666
+            }
+          },
+          "mean": 2.027777777777778
+        },
+        "window5_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.9166666666666667,
+              "t_baseline": 23,
+              "t_recipe": 12,
+              "level": 0.5871625
+            },
+            "1": {
+              "speedup": 2.0833333333333335,
+              "t_baseline": 25,
+              "t_recipe": 12,
+              "level": 0.5892925
+            },
+            "2": {
+              "speedup": 2.0,
+              "t_baseline": 24,
+              "t_recipe": 12,
+              "level": 0.5866675
+            }
+          },
+          "mean": 2.0
+        }
+      },
+      "grid_min_mean": 1.5666666666666667,
+      "grid_max_mean": 2.027777777777778,
+      "paper_default_mean": 1.9393939393939394,
+      "any_cell_below_1x": false,
+      "ranking_flips": false
+    },
+    "mamba_hippocampus_tgk2_vs_silu": {
+      "cells": {
+        "window1_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.393939393939394,
+              "t_baseline": 46,
+              "t_recipe": 33,
+              "level": 0.8601747619417998
+            },
+            "1": {
+              "speedup": 1.6333333333333333,
+              "t_baseline": 49,
+              "t_recipe": 30,
+              "level": 0.8600091878324747
+            },
+            "2": {
+              "speedup": 1.0,
+              "t_baseline": 32,
+              "t_recipe": 32,
+              "level": 0.8603219879934421
+            }
+          },
+          "mean": 1.3424242424242425
+        },
+        "window1_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.393939393939394,
+              "t_baseline": 46,
+              "t_recipe": 33,
+              "level": 0.8602330629260112
+            },
+            "1": {
+              "speedup": 1.6333333333333333,
+              "t_baseline": 49,
+              "t_recipe": 30,
+              "level": 0.8600576443549914
+            },
+            "2": {
+              "speedup": 1.0,
+              "t_baseline": 32,
+              "t_recipe": 32,
+              "level": 0.8603628671322113
+            }
+          },
+          "mean": 1.3424242424242425
+        },
+        "window1_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.0303030303030303,
+              "t_baseline": 34,
+              "t_recipe": 33,
+              "level": 0.859987335637785
+            },
+            "1": {
+              "speedup": 1.7333333333333334,
+              "t_baseline": 52,
+              "t_recipe": 30,
+              "level": 0.8601279404157629
+            },
+            "2": {
+              "speedup": 1.0625,
+              "t_baseline": 34,
+              "t_recipe": 32,
+              "level": 0.8603890910028265
+            }
+          },
+          "mean": 1.275378787878788
+        },
+        "window3_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.3714285714285714,
+              "t_baseline": 48,
+              "t_recipe": 35,
+              "level": 0.8602137950081856
+            },
+            "1": {
+              "speedup": 1.4324324324324325,
+              "t_baseline": 53,
+              "t_recipe": 37,
+              "level": 0.8600285204175191
+            },
+            "2": {
+              "speedup": 1.5588235294117647,
+              "t_baseline": 53,
+              "t_recipe": 34,
+              "level": 0.8603530473147447
+            }
+          },
+          "mean": 1.4542281777575896
+        },
+        "window3_last6": {
+          "is_paper_default": true,
+          "per_seed": {
+            "0": {
+              "speedup": 1.3714285714285714,
+              "t_baseline": 48,
+              "t_recipe": 35,
+              "level": 0.8601116820787773
+            },
+            "1": {
+              "speedup": 1.4324324324324325,
+              "t_baseline": 53,
+              "t_recipe": 37,
+              "level": 0.8600853502941437
+            },
+            "2": {
+              "speedup": 1.5588235294117647,
+              "t_baseline": 53,
+              "t_recipe": 34,
+              "level": 0.8603885508118533
+            }
+          },
+          "mean": 1.4542281777575896
+        },
+        "window3_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.1176470588235294,
+              "t_baseline": 38,
+              "t_recipe": 34,
+              "level": 0.8599462277041032
+            },
+            "1": {
+              "speedup": 1.394736842105263,
+              "t_baseline": 53,
+              "t_recipe": 38,
+              "level": 0.8601715817617682
+            },
+            "2": {
+              "speedup": 1.5588235294117647,
+              "t_baseline": 53,
+              "t_recipe": 34,
+              "level": 0.8604443455592562
+            }
+          },
+          "mean": 1.3570691434468525
+        },
+        "window5_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.6111111111111112,
+              "t_baseline": 58,
+              "t_recipe": 36,
+              "level": 0.8601170816960243
+            },
+            "1": {
+              "speedup": 1.358974358974359,
+              "t_baseline": 53,
+              "t_recipe": 39,
+              "level": 0.8600688088112152
+            },
+            "2": {
+              "speedup": 1.5277777777777777,
+              "t_baseline": 55,
+              "t_recipe": 36,
+              "level": 0.8603818562168342
+            }
+          },
+          "mean": 1.4992877492877492
+        },
+        "window5_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.6111111111111112,
+              "t_baseline": 58,
+              "t_recipe": 36,
+              "level": 0.8599995083724842
+            },
+            "1": {
+              "speedup": 1.358974358974359,
+              "t_baseline": 53,
+              "t_recipe": 39,
+              "level": 0.860149141210012
+            },
+            "2": {
+              "speedup": 1.5277777777777777,
+              "t_baseline": 55,
+              "t_recipe": 36,
+              "level": 0.8604376441584184
+            }
+          },
+          "mean": 1.4992877492877492
+        },
+        "window5_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "0": {
+              "speedup": 1.1428571428571428,
+              "t_baseline": 40,
+              "t_recipe": 35,
+              "level": 0.8597431878630931
+            },
+            "1": {
+              "speedup": 1.358974358974359,
+              "t_baseline": 53,
+              "t_recipe": 39,
+              "level": 0.8601510518158857
+            },
+            "2": {
+              "speedup": 1.5277777777777777,
+              "t_baseline": 55,
+              "t_recipe": 36,
+              "level": 0.860402305252277
+            }
+          },
+          "mean": 1.3432030932030932
+        }
+      },
+      "grid_min_mean": 1.275378787878788,
+      "grid_max_mean": 1.4992877492877492,
+      "paper_default_mean": 1.4542281777575896,
+      "any_cell_below_1x": false,
+      "ranking_flips": false
+    },
+    "ds2_an4_l4_vs_std": {
+      "cells": {
+        "window1_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 1.05,
+              "t_baseline": 21,
+              "t_recipe": 20,
+              "level": 20.044643059372902
+            },
+            "0": {
+              "speedup": 1.8,
+              "t_baseline": 36,
+              "t_recipe": 20,
+              "level": 20.133928582072258
+            },
+            "1": {
+              "speedup": 1.1111111111111112,
+              "t_baseline": 20,
+              "t_recipe": 18,
+              "level": 21.071428433060646
+            }
+          },
+          "mean": 1.3203703703703704
+        },
+        "window1_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 1.05,
+              "t_baseline": 21,
+              "t_recipe": 20,
+              "level": 19.82142875591914
+            },
+            "0": {
+              "speedup": 1.7894736842105263,
+              "t_baseline": 34,
+              "t_recipe": 19,
+              "level": 21.041666716337204
+            },
+            "1": {
+              "speedup": 1.0476190476190477,
+              "t_baseline": 22,
+              "t_recipe": 21,
+              "level": 19.315476218859356
+            }
+          },
+          "mean": 1.2956975772765247
+        },
+        "window1_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 0.875,
+              "t_baseline": 21,
+              "t_recipe": 24,
+              "level": 19.39732152968645
+            },
+            "0": {
+              "speedup": 1.894736842105263,
+              "t_baseline": 36,
+              "t_recipe": 19,
+              "level": 20.535714365541935
+            },
+            "1": {
+              "speedup": 1.0,
+              "t_baseline": 22,
+              "t_recipe": 22,
+              "level": 18.571428582072258
+            }
+          },
+          "mean": 1.256578947368421
+        },
+        "window3_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 1.5416666666666667,
+              "t_baseline": 37,
+              "t_recipe": 24,
+              "level": 19.747024029493332
+            },
+            "0": {
+              "speedup": 1.7142857142857142,
+              "t_baseline": 36,
+              "t_recipe": 21,
+              "level": 20.863095298409462
+            },
+            "1": {
+              "speedup": 1.173913043478261,
+              "t_baseline": 27,
+              "t_recipe": 23,
+              "level": 19.017857188979782
+            }
+          },
+          "mean": 1.4766218081435474
+        },
+        "window3_last6": {
+          "is_paper_default": true,
+          "per_seed": {
+            "42": {
+              "speedup": 1.48,
+              "t_baseline": 37,
+              "t_recipe": 25,
+              "level": 19.484127147330177
+            },
+            "0": {
+              "speedup": 1.7142857142857142,
+              "t_baseline": 36,
+              "t_recipe": 21,
+              "level": 20.773809651533764
+            },
+            "1": {
+              "speedup": 1.2333333333333334,
+              "t_baseline": 37,
+              "t_recipe": 30,
+              "level": 18.02579371465577
+            }
+          },
+          "mean": 1.4758730158730158
+        },
+        "window3_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 1.4230769230769231,
+              "t_baseline": 37,
+              "t_recipe": 26,
+              "level": 19.084821579356987
+            },
+            "0": {
+              "speedup": 1.7142857142857142,
+              "t_baseline": 36,
+              "t_recipe": 21,
+              "level": 20.572916728754837
+            },
+            "1": {
+              "speedup": 1.2258064516129032,
+              "t_baseline": 38,
+              "t_recipe": 31,
+              "level": 17.619047686457634
+            }
+          },
+          "mean": 1.4543896963251803
+        },
+        "window5_last4": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 1.5,
+              "t_baseline": 39,
+              "t_recipe": 26,
+              "level": 19.437500163912773
+            },
+            "0": {
+              "speedup": 1.6818181818181819,
+              "t_baseline": 37,
+              "t_recipe": 22,
+              "level": 20.92857152223587
+            },
+            "1": {
+              "speedup": 1.1875,
+              "t_baseline": 38,
+              "t_recipe": 32,
+              "level": 17.875000089406967
+            }
+          },
+          "mean": 1.4564393939393938
+        },
+        "window5_last6": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 0.8666666666666667,
+              "t_baseline": 39,
+              "t_recipe": 45,
+              "level": 19.11904777089755
+            },
+            "0": {
+              "speedup": 1.6818181818181819,
+              "t_baseline": 37,
+              "t_recipe": 22,
+              "level": 20.79761912425359
+            },
+            "1": {
+              "speedup": 0.9285714285714286,
+              "t_baseline": 39,
+              "t_recipe": 42,
+              "level": 17.315476288398106
+            }
+          },
+          "mean": 1.159018759018759
+        },
+        "window5_last8": {
+          "is_paper_default": false,
+          "per_seed": {
+            "42": {
+              "speedup": 0.8666666666666667,
+              "t_baseline": 39,
+              "t_recipe": 45,
+              "level": 18.866071552038193
+            },
+            "0": {
+              "speedup": 1.6818181818181819,
+              "t_baseline": 37,
+              "t_recipe": 22,
+              "level": 20.821428671479225
+            },
+            "1": {
+              "speedup": 0.9090909090909091,
+              "t_baseline": 40,
+              "t_recipe": 44,
+              "level": 17.089285776019096
+            }
+          },
+          "mean": 1.1525252525252525
+        }
+      },
+      "grid_min_mean": 1.1525252525252525,
+      "grid_max_mean": 1.4766218081435474,
+      "paper_default_mean": 1.4758730158730158,
+      "any_cell_below_1x": false,
+      "ranking_flips": false
+    }
+  }
+}

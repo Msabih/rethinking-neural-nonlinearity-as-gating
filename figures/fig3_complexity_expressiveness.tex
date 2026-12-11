@@ -1,0 +1,302 @@
+% Fig. 3 of "Rethinking Neural Nonlinearity as Gating" (NeurIPS 2026):
+% complexity--expressiveness tradeoff, 2x2 grid.
+%   (a) ResMLP width scan, CIFAR-10      (b) ResNet depth scan, CIFAR-10
+%   (c) DeepSpeech2 TG-LSTM on AN4        (d) training-step speedup over the baseline
+% Lines: mean over seeds; shaded bands: +-1 sample std; bars: mean +- sample std.
+% Coordinates come from data/results/ (see scripts/aggregate_results.py);
+% scripts/verify_reproduction.py checks every coordinate against those files.
+% Requires pgfplots (groupplots library) and the colours in figures/tg_colors.tex.
+
+\providecommand{\new}[1]{#1}
+\input{figures/tg_colors.tex}
+
+% Viridis-ish accent for DS2 panel 
+\definecolor{viridisA}{HTML}{440154}
+\definecolor{viridisB}{HTML}{3b528b}
+\definecolor{viridisC}{HTML}{21918c}
+\definecolor{viridisD}{HTML}{5ec962}
+
+% Host-relative sizing, overridable
+\providecommand{\figwidth}{0.46\linewidth}
+\providecommand{\figheight}{3.4cm}
+\providecommand{\hsep}{2.4cm}
+\providecommand{\vsep}{1.2cm}
+\providecommand{\basefont}{\scriptsize}
+\providecommand{\tickfont}{\scriptsize}
+\providecommand{\legendfont}{\footnotesize}
+\providecommand{\sublabelfont}{\small\bfseries}
+\providecommand{\markerTiny}{1.0pt}
+\providecommand{\markerSmall}{1.4pt}
+\providecommand{\titlegap}{0.5ex}
+
+% Param->marker size: base 1.0pt + 3.5pt × (params/1400)
+\pgfmathsetlengthmacro{\psAA}{1.0pt + 3.5pt * (63/1400)}
+\pgfmathsetlengthmacro{\ps}{1.0pt + 3.5pt * (100/1400)}
+\pgfmathsetlengthmacro{\psB}{1.0pt + 3.5pt * (173/1400)}
+\pgfmathsetlengthmacro{\psC}{1.0pt + 3.5pt * (175/1400)}
+\pgfmathsetlengthmacro{\psD}{1.0pt + 3.5pt * (248/1400)}
+\pgfmathsetlengthmacro{\psE}{1.0pt + 3.5pt * (270/1400)}
+\pgfmathsetlengthmacro{\psF}{1.0pt + 3.5pt * (322/1400)}
+\pgfmathsetlengthmacro{\psG}{1.0pt + 3.5pt * (323/1400)}
+\pgfmathsetlengthmacro{\psH}{1.0pt + 3.5pt * (343/1400)}
+\pgfmathsetlengthmacro{\psJ}{1.0pt + 3.5pt * (367/1400)}
+\pgfmathsetlengthmacro{\psK}{1.0pt + 3.5pt * (464/1400)}
+\pgfmathsetlengthmacro{\psL}{1.0pt + 3.5pt * (469/1400)}
+\pgfmathsetlengthmacro{\psM}{1.0pt + 3.5pt * (473/1400)}
+\pgfmathsetlengthmacro{\psN}{1.0pt + 3.5pt * (537/1400)}
+\pgfmathsetlengthmacro{\psP}{1.0pt + 3.5pt * (617/1400)}
+\pgfmathsetlengthmacro{\psQ}{1.0pt + 3.5pt * (621/1400)}
+\pgfmathsetlengthmacro{\psR}{1.0pt + 3.5pt * (731/1400)}
+\pgfmathsetlengthmacro{\psT}{1.0pt + 3.5pt * (925/1400)}
+\pgfmathsetlengthmacro{\psU}{1.0pt + 3.5pt * (514/1400)}
+\pgfmathsetlengthmacro{\psV}{1.0pt + 3.5pt * (804/1400)}
+\pgfmathsetlengthmacro{\psW}{1.0pt + 3.5pt * (1095/1400)}
+\pgfmathsetlengthmacro{\psX}{1.0pt + 3.5pt * (1386/1400)}
+
+% Panel (c) DS2: params in millions (TGL total), base=1.0pt + 3.5pt * (M / 90)
+\pgfmathsetlengthmacro{\psDSa}{1.0pt + 3.5pt * (2.80/90)}
+\pgfmathsetlengthmacro{\psDSb}{1.0pt + 3.5pt * (4.96/90)}
+\pgfmathsetlengthmacro{\psDSc}{1.0pt + 3.5pt * (7.71/90)}
+\pgfmathsetlengthmacro{\psDSd}{1.0pt + 3.5pt * (24.61/90)}
+\pgfmathsetlengthmacro{\psDSe}{1.0pt + 3.5pt * (86.72/90)}
+
+\colorlet{relu_color}{TGColor1}
+\colorlet{module_color}{TGColor2}
+\colorlet{perconn_color}{TGColor3}
+\colorlet{k3_color}{TGColor4}
+\colorlet{const_color}{TGColor5}
+
+\begin{tikzpicture}
+
+\begin{groupplot}[
+    group style={
+        group size=2 by 2,
+        group name=grp,
+        horizontal sep=\hsep,
+        vertical sep=\vsep,
+    },
+    width=\figwidth, height=\figheight,
+    tick label style={font=\tickfont},
+    label style={font=\basefont},
+    title style={font=\basefont},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!30},
+    major grid style={line width=.2pt, draw=gray!50},
+    xlabel style={font=\basefont, align=center, yshift=0.5ex},
+    ylabel style={font=\basefont, yshift=-0.45em},
+]
+
+% ══════════════════════════════════════════════════════════════════════
+% Panel (a): ResMLP width scan on Res-CIFAR10
+% ══════════════════════════════════════════════════════════════════════
+\nextgroupplot[
+    xmin=0, xmax=4.5,
+    ymin=81, ymax=89,
+    xtick={0.5,1,2,3,4}, xticklabels={0.5,1,2,3,4},
+    ytick={82,84,86,88},
+    ylabel={Accuracy (\%)},
+    xlabel={expansion $h$ \\[\titlegap] \textbf{(a)} ResMLP on Res-CIFAR10},
+]
+% 3-seed mean, shaded band = ±1 std (data/results/fig3a_resmlp_summary.json)
+\addplot[draw=none, fill=relu_color, fill opacity=0.18, forget plot] coordinates {(0.5,82.11) (1,85.01) (2,86.27) (3,87.24) (4,87.49) (4,87.07) (3,86.55) (2,86.04) (1,84.47) (0.5,81.64)} -- cycle;
+\addplot[color=relu_color, line width=0.6pt, no markers, forget plot] coordinates {(0.5,81.88) (1,84.74) (2,86.15) (3,86.90) (4,87.28)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(63.02/1400)}, color=relu_color, forget plot] coordinates {(0.5,81.88)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(100.07/1400)}, color=relu_color, forget plot] coordinates {(1,84.74)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(174.19/1400)}, color=relu_color, forget plot] coordinates {(2,86.15)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(248.30/1400)}, color=relu_color, forget plot] coordinates {(3,86.90)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(322.41/1400)}, color=relu_color, forget plot] coordinates {(4,87.28)};  % n=3
+\addplot[draw=none, fill=module_color, fill opacity=0.18, forget plot] coordinates {(0.5,86.04) (1,87.16) (2,87.81) (3,88.44) (4,88.50) (4,87.96) (3,87.98) (2,87.41) (1,86.84) (0.5,85.38)} -- cycle;
+\addplot[color=module_color, line width=0.6pt, no markers, forget plot] coordinates {(0.5,85.71) (1,87.00) (2,87.61) (3,88.21) (4,88.23)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(99.90/1400)}, color=module_color, forget plot] coordinates {(0.5,85.71)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(173.82/1400)}, color=module_color, forget plot] coordinates {(1,87.00)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(321.66/1400)}, color=module_color, forget plot] coordinates {(2,87.61)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(469.50/1400)}, color=module_color, forget plot] coordinates {(3,88.21)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(617.34/1400)}, color=module_color, forget plot] coordinates {(4,88.23)};  % n=3
+\addplot[draw=none, fill=perconn_color, fill opacity=0.18, forget plot] coordinates {(0.5,86.27) (1,87.22) (2,88.03) (3,88.67) (4,88.70) (4,88.17) (3,88.31) (2,87.57) (1,86.94) (0.5,85.84)} -- cycle;
+\addplot[color=perconn_color, line width=0.6pt, no markers, forget plot] coordinates {(0.5,86.05) (1,87.08) (2,87.80) (3,88.49) (4,88.43)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(101.03/1400)}, color=perconn_color, forget plot] coordinates {(0.5,86.05)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(175.34/1400)}, color=perconn_color, forget plot] coordinates {(1,87.08)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(323.95/1400)}, color=perconn_color, forget plot] coordinates {(2,87.80)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(472.55/1400)}, color=perconn_color, forget plot] coordinates {(3,88.49)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(621.16/1400)}, color=perconn_color, forget plot] coordinates {(4,88.43)};  % n=3
+% ══════════════════════════════════════════════════════════════════════
+% Panel (b): ResNet depth scan on Res-CIFAR10
+% ══════════════════════════════════════════════════════════════════════
+\nextgroupplot[
+    xmin=0.5, xmax=4.5,
+    ymin=90.0, ymax=94.2,
+    xtick={1,2,3,4}, xticklabels={14,20,26,32},
+    ytick={91,92,93,94},
+    ylabel={Accuracy (\%)},
+    xlabel={depth \\[\titlegap] \textbf{(b)} ResNet on Res-CIFAR10},
+]
+% 3-seed mean, shaded band = ±1 std (data/results/fig3b_resnet_summary.json)
+\addplot[draw=none, fill=relu_color, fill opacity=0.18, forget plot] coordinates {(1,90.98) (2,92.10) (3,92.49) (4,92.91) (4,92.48) (3,92.25) (2,91.71) (1,90.49)} -- cycle;
+\addplot[color=relu_color, line width=0.6pt, no markers, forget plot] coordinates {(1,90.73) (2,91.91) (3,92.37) (4,92.70)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(172.51/1400)}, color=relu_color, forget plot] coordinates {(1,90.73)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(269.72/1400)}, color=relu_color, forget plot] coordinates {(2,91.91)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(366.94/1400)}, color=relu_color, forget plot] coordinates {(3,92.37)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(464.15/1400)}, color=relu_color, forget plot] coordinates {(4,92.70)};  % n=3
+\addplot[draw=none, fill=module_color, fill opacity=0.18, forget plot] coordinates {(1,91.71) (2,93.04) (3,93.19) (4,93.53) (4,93.37) (3,92.99) (2,92.53) (1,91.51)} -- cycle;
+\addplot[color=module_color, line width=0.6pt, no markers, forget plot] coordinates {(1,91.61) (2,92.78) (3,93.09) (4,93.45)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(343.03/1400)}, color=module_color, forget plot] coordinates {(1,91.61)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(537.02/1400)}, color=module_color, forget plot] coordinates {(2,92.78)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(731.02/1400)}, color=module_color, forget plot] coordinates {(3,93.09)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(925.01/1400)}, color=module_color, forget plot] coordinates {(4,93.45)};  % n=3
+\addplot[draw=none, fill=k3_color, fill opacity=0.18, forget plot] coordinates {(1,92.05) (2,92.91) (3,93.45) (4,93.41) (4,93.28) (3,93.07) (2,92.64) (1,91.38)} -- cycle;
+\addplot[color=k3_color, line width=0.6pt, no markers, forget plot] coordinates {(1,91.71) (2,92.78) (3,93.26) (4,93.35)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(513.53/1400)}, color=k3_color, forget plot] coordinates {(1,91.71)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(804.30/1400)}, color=k3_color, forget plot] coordinates {(2,92.78)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(1095.07/1400)}, color=k3_color, forget plot] coordinates {(3,93.26)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(1385.84/1400)}, color=k3_color, forget plot] coordinates {(4,93.35)};  % n=3
+% ══════════════════════════════════════════════════════════════════════
+% Panel (c): DeepSpeech2 TG-LSTM on AN4 — WER vs H (log-x)
+% ══════════════════════════════════════════════════════════════════════
+\nextgroupplot[
+    xmode=log, log basis x=2,
+    xmin=110, xmax=620,
+    ymin=6, ymax=21,
+    xtick={128,256,512},
+    xticklabels={128,256,512},
+    extra x ticks={192},
+    extra x tick labels={},
+    extra x tick style={major tick length=2pt},
+    log ticks with fixed point,
+    x tick label style={font=\tickfont, rotate=45, anchor=north east, yshift=-0.1em},
+    ytick={6,8,10,12,14,16,18,20},
+    ylabel={WER (\%, $\downarrow$)},
+    xlabel={hidden size $H$ \\[\titlegap] \textbf{(c)} DeepSpeech2 on AN4},
+]
+% test WER, mean ± 1 std; n=3 (n=4 at H=192, budget-matched 50-ep seeds); H=1024 dropped
+\addplot[draw=none, fill=relu_color, fill opacity=0.18, forget plot] coordinates {(128,20.46) (192,17.57) (256,18.98) (512,12.35) (512,10.24) (256,13.70) (192,14.06) (128,15.76)} -- cycle;
+\addplot[color=relu_color, line width=0.6pt, no markers, forget plot] coordinates {(128,18.11) (192,15.82) (256,16.34) (512,11.30)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(2.80/90)}, color=relu_color, forget plot] coordinates {(128,18.11)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(4.96/90)}, color=relu_color, forget plot] coordinates {(192,15.82)};  % n=4
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(7.71/90)}, color=relu_color, forget plot] coordinates {(256,16.34)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(24.61/90)}, color=relu_color, forget plot] coordinates {(512,11.30)};  % n=3
+\addplot[draw=none, fill=const_color, fill opacity=0.18, forget plot] coordinates {(128,19.75) (192,17.78) (256,13.86) (512,14.05) (512,10.10) (256,12.10) (192,12.16) (128,15.18)} -- cycle;
+\addplot[color=const_color, line width=0.6pt, no markers, forget plot] coordinates {(128,17.46) (192,14.97) (256,12.98) (512,12.07)};
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(2.80/90)}, color=const_color, forget plot] coordinates {(128,17.46)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(4.96/90)}, color=const_color, forget plot] coordinates {(192,14.97)};  % n=4
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(7.71/90)}, color=const_color, forget plot] coordinates {(256,12.98)};  % n=3
+\addplot[only marks, mark=o, mark options={line width=0.6pt, solid}, mark size={1.0pt + 3.5pt*(24.61/90)}, color=const_color, forget plot] coordinates {(512,12.07)};  % n=3
+% ══════════════════════════════════════════════════════════════════════
+% Panel (d): training speedup, TGL vs baseline (=1.0), grouped bars
+% x = model–dataset pair, y = speedup ratio (×). Add JSON points by
+% extending the symbolic x list and the two \addplot coordinate lists.
+% ══════════════════════════════════════════════════════════════════════
+% One bar per model–dataset pair = TGL speedup over baseline.
+% Color-coded by pair (legend on the right). Dashed line at y=1 marks baseline.
+\nextgroupplot[
+    ybar,
+    bar width=6pt,
+    ymin=0, ymax=2.6,
+    xmin=0.5, xmax=4.5,
+    ytick={0,0.5,1,1.5,2,2.5},
+    yticklabels={0,0.5,1,1.5,2,2.5},
+    ylabel={training speedup ($\times$)},
+    xtick={1,2,3,4},
+    xticklabels={C10,C100,DS2,Mamba},
+    xticklabel style={font=\tiny, rotate=45, anchor=north east},
+    xlabel={\textbf{(d)} training speedup, mean$\pm$std (3 seeds)},
+]
+% Per-dataset bars with 3-seed mean and std error bars (data/results/fig3d_speedup.json)
+\addplot[draw=relu_color,    fill=relu_color,    line width=0.5pt,
+         forget plot,
+         error bars/.cd, y dir=both, y explicit, error bar style={black, line width=0.4pt}]
+   coordinates {(1, 2.04) +- (0, 0.23)};
+\addplot[draw=module_color,  fill=module_color,  line width=0.5pt,
+         forget plot,
+         error bars/.cd, y dir=both, y explicit, error bar style={black, line width=0.4pt}]
+   coordinates {(2, 1.98) +- (0, 0.43)};
+\addplot[draw=perconn_color, fill=perconn_color, line width=0.5pt,
+         forget plot,
+         error bars/.cd, y dir=both, y explicit, error bar style={black, line width=0.4pt}]
+   coordinates {(3, 1.52) +- (0, 0.26)};
+\addplot[draw=k3_color,      fill=k3_color,      line width=0.5pt,
+         forget plot,
+         error bars/.cd, y dir=both, y explicit, error bar style={black, line width=0.4pt}]
+   coordinates {(4, 1.47) +- (0, 0.10)};
+% Baseline reference at y=1
+\draw[gray!60, dashed, line width=0.3pt]
+    ({rel axis cs:0,0} |- {axis cs:0,1}) -- ({rel axis cs:1,0} |- {axis cs:0,1});
+
+\end{groupplot}
+
+% ══════════════════════════════════════════════════════════════════════
+% Shared legend at top — multi-line, centered
+% ══════════════════════════════════════════════════════════════════════
+% Shared swatch: unfilled ring, stroke only
+\newcommand{\swatchR}{2.4pt}
+\newcommand{\swatchLW}{0.7pt}
+\node[anchor=south, font=\legendfont, align=center, inner sep=2pt]
+    at ($(grp c1r1.north)!0.5!(grp c2r1.north) + (0,0.35cm)$) {%
+    \tikz{\draw[relu_color,    line width=\swatchLW] (0,0) circle (\swatchR);}~ReLU / LSTM (tanh) \quad
+    \tikz{\draw[module_color,  line width=\swatchLW] (0,0) circle (\swatchR);}~$\FuncTG_{W}$, $K{=}2$ \quad
+    \tikz{\draw[perconn_color, line width=\swatchLW] (0,0) circle (\swatchR);}~$\FuncTG_{S}$, $K{=}2$ \\
+    \tikz{\draw[k3_color,      line width=\swatchLW] (0,0) circle (\swatchR);}~$\FuncTG_{W}$, $K{=}3$ \quad
+    \tikz{\draw[const_color,   line width=\swatchLW] (0,0) circle (\swatchR);}~$\FuncTG_{A}$ (const), $K{=}2$
+};
+
+% ══════════════════════════════════════════════════════════════════════
+% Per-panel right-side marker-size legend (#params ladder)
+% ══════════════════════════════════════════════════════════════════════
+\newcommand{\legcircwd}{0.32cm}
+
+% Ladder sizes at clean round values (match main param->marker mapping)
+\pgfmathsetlengthmacro{\plegAA}{1.0pt + 3.5pt * (60/1400)}
+\pgfmathsetlengthmacro{\plegA}{1.0pt + 3.5pt * (100/1400)}
+\pgfmathsetlengthmacro{\plegB}{1.0pt + 3.5pt * (300/1400)}
+\pgfmathsetlengthmacro{\plegC}{1.0pt + 3.5pt * (600/1400)}
+\pgfmathsetlengthmacro{\plegD}{1.0pt + 3.5pt * (900/1400)}
+\pgfmathsetlengthmacro{\plegE}{1.0pt + 3.5pt * (1200/1400)}
+
+\tikzset{
+  ladderbox/.style={
+    anchor=west, font=\tickfont, align=left, inner sep=2pt,
+    fill=white, fill opacity=0.7, text opacity=1,
+    rounded corners=1pt,
+  },
+}
+% (a) ResMLP: 60K-650K
+\node[ladderbox]
+    at ($(grp c1r1.east) + (0.10cm, 0)$) {%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegAA);}}60--100K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegA);}}100--200K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegB);}}200--350K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegC);}}350--500K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegD);}}500--650K%
+};
+% (b) ResNet: 150K-1.4M
+\node[ladderbox]
+    at ($(grp c2r1.east) + (0.10cm, 0)$) {%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegA);}}150--350K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegB);}}350--550K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegC);}}550--800K\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegD);}}800--1.1M\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegE);}}1.1--1.4M%
+};
+% (c) DS2: params ladder (2.8M - 86.7M)
+\pgfmathsetlengthmacro{\plegDSa}{1.0pt + 3.5pt * (3/90)}
+\pgfmathsetlengthmacro{\plegDSb}{1.0pt + 3.5pt * (8/90)}
+\pgfmathsetlengthmacro{\plegDSc}{1.0pt + 3.5pt * (25/90)}
+\pgfmathsetlengthmacro{\plegDSd}{1.0pt + 3.5pt * (50/90)}
+\pgfmathsetlengthmacro{\plegDSe}{1.0pt + 3.5pt * (87/90)}
+\node[ladderbox]
+    at ($(grp c1r2.east) + (0.10cm, 0)$) {%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegDSa);}}3M\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegDSb);}}8M\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegDSc);}}25M\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegDSd);}}50M\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\fill[gray] (0,0) circle (\plegDSe);}}87M%
+};
+% (d) speedup: model–dataset pair legend (color-coded)
+\node[ladderbox]
+    at ($(grp c2r2.east) + (0.10cm, 0)$) {%
+    \makebox[\legcircwd]{\tikz{\draw[relu_color, fill=relu_color, line width=0.4pt] (-1.4pt,-1.4pt) rectangle (1.4pt,1.4pt);}}\new{CNN-C10}\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\draw[module_color, fill=module_color, line width=0.4pt] (-1.4pt,-1.4pt) rectangle (1.4pt,1.4pt);}}\new{CNN-C100}\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\draw[perconn_color, fill=perconn_color, line width=0.4pt] (-1.4pt,-1.4pt) rectangle (1.4pt,1.4pt);}}DS2-AN4\\[1pt]%
+    \makebox[\legcircwd]{\tikz{\draw[k3_color, fill=k3_color, line width=0.4pt] (-1.4pt,-1.4pt) rectangle (1.4pt,1.4pt);}}\new{MambaMIM-MSD}%
+};
+
+\end{tikzpicture}

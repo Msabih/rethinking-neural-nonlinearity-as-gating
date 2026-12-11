@@ -1,0 +1,15 @@
+{
+  "model": "vit_base_patch16_224",
+  "dataset": "imagenet",
+  "K": 3,
+  "baseline_accuracy": 0.8514,
+  "naive_accuracy": 0.84,
+  "tgl_accuracy": 0.8514,
+  "delta_naive": -0.011400000000000077,
+  "delta_calibrated": 0.0,
+  "delta_accuracy": 0.0,
+  "delta_accuracy_pct": 0.0,
+  "improvement": 0.011400000000000077,
+  "num_activations_replaced": 12,
+  "status": "PASS"
+}

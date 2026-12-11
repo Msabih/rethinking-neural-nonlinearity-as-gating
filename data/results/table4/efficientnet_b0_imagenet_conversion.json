@@ -1,0 +1,553 @@
+{
+  "model": "efficientnet_b0",
+  "dataset": "imagenet",
+  "source": "timm",
+  "baseline_accuracy": 0.77672,
+  "tgl_accuracy": 0.77672,
+  "delta_accuracy": 0.0,
+  "delta_accuracy_pct": 0.0,
+  "num_samples": 50000,
+  "baseline_time": 247.11365270614624,
+  "tgl_time": 374.16305708885193,
+  "conversion_stats": {
+    "num_activations_replaced": 65,
+    "activation_breakdown": {
+      "SiLU": 49,
+      "Sigmoid": 16
+    },
+    "layer_names": [
+      "bn1.act",
+      "blocks.0.0.bn1.act",
+      "blocks.0.0.se.act1",
+      "blocks.0.0.se.gate",
+      "blocks.1.0.bn1.act",
+      "blocks.1.0.bn2.act",
+      "blocks.1.0.se.act1",
+      "blocks.1.0.se.gate",
+      "blocks.1.1.bn1.act",
+      "blocks.1.1.bn2.act",
+      "blocks.1.1.se.act1",
+      "blocks.1.1.se.gate",
+      "blocks.2.0.bn1.act",
+      "blocks.2.0.bn2.act",
+      "blocks.2.0.se.act1",
+      "blocks.2.0.se.gate",
+      "blocks.2.1.bn1.act",
+      "blocks.2.1.bn2.act",
+      "blocks.2.1.se.act1",
+      "blocks.2.1.se.gate",
+      "blocks.3.0.bn1.act",
+      "blocks.3.0.bn2.act",
+      "blocks.3.0.se.act1",
+      "blocks.3.0.se.gate",
+      "blocks.3.1.bn1.act",
+      "blocks.3.1.bn2.act",
+      "blocks.3.1.se.act1",
+      "blocks.3.1.se.gate",
+      "blocks.3.2.bn1.act",
+      "blocks.3.2.bn2.act",
+      "blocks.3.2.se.act1",
+      "blocks.3.2.se.gate",
+      "blocks.4.0.bn1.act",
+      "blocks.4.0.bn2.act",
+      "blocks.4.0.se.act1",
+      "blocks.4.0.se.gate",
+      "blocks.4.1.bn1.act",
+      "blocks.4.1.bn2.act",
+      "blocks.4.1.se.act1",
+      "blocks.4.1.se.gate",
+      "blocks.4.2.bn1.act",
+      "blocks.4.2.bn2.act",
+      "blocks.4.2.se.act1",
+      "blocks.4.2.se.gate",
+      "blocks.5.0.bn1.act",
+      "blocks.5.0.bn2.act",
+      "blocks.5.0.se.act1",
+      "blocks.5.0.se.gate",
+      "blocks.5.1.bn1.act",
+      "blocks.5.1.bn2.act",
+      "blocks.5.1.se.act1",
+      "blocks.5.1.se.gate",
+      "blocks.5.2.bn1.act",
+      "blocks.5.2.bn2.act",
+      "blocks.5.2.se.act1",
+      "blocks.5.2.se.gate",
+      "blocks.5.3.bn1.act",
+      "blocks.5.3.bn2.act",
+      "blocks.5.3.se.act1",
+      "blocks.5.3.se.gate",
+      "blocks.6.0.bn1.act",
+      "blocks.6.0.bn2.act",
+      "blocks.6.0.se.act1",
+      "blocks.6.0.se.gate",
+      "bn2.act"
+    ],
+    "configs_used": [
+      {
+        "name": "bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.0.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.0.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.0.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.1.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.1.1.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.1.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.1.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.1.1.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.2.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.2.1.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.1.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.1.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.2.1.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.3.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.3.1.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.1.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.1.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.1.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.3.2.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.2.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.2.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.3.2.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.4.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.4.1.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.1.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.1.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.1.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.4.2.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.2.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.2.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.4.2.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.5.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.5.1.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.1.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.1.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.1.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.5.2.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.2.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.2.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.2.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.5.3.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.3.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.3.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.5.3.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "blocks.6.0.bn1.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.6.0.bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.6.0.se.act1",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      },
+      {
+        "name": "blocks.6.0.se.gate",
+        "original": "Sigmoid",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "sigmoid"
+      },
+      {
+        "name": "bn2.act",
+        "original": "SiLU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "silu"
+      }
+    ]
+  },
+  "functional_verification": {
+    "max_error": 5.0067901611328125e-06,
+    "mean_error": 6.882306706756935e-07,
+    "rms_error": 9.139629923993198e-07,
+    "relative_error": 6.069117716833716e-06,
+    "passed": true,
+    "threshold": 0.001
+  },
+  "status": "\u2705 PASS",
+  "device": "cuda"
+}

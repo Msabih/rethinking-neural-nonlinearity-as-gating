@@ -1,0 +1,685 @@
+{
+  "description": "Fig. 3(c): DeepSpeech2 (5-layer bi-LSTM, CTC) on AN4, standard LSTM vs TG_A. Per-run validation and test WER/CER; H=192 uses the four budget-matched seeds s0-s3. scripts/aggregate_results.py fig3c reproduces the plotted values.",
+  "panel": "Fig. 3(c) — DeepSpeech2 5-layer bi-LSTM + CTC on AN4",
+  "primitive": "TGA: trainable per-gate (theta, log_tau), 5 gates x 2 params per unit per direction. NOT the L4 variant (s, c) and NOT TGK2.",
+  "metric": "test WER (%); the seed-42 values equal the released checkpoints re-evaluated on AN4 test",
+  "environment": {
+    "original_runs": "torch 2.10.0+cu128, python 3.14, NVIDIA TITAN RTX",
+    "reruns": "torch 2.13.0+cu130, triton 3.7.1, python 3.11, NVIDIA A100-SXM4-40GB",
+    "note": "same-seed training is not bit-reproducible across these environments"
+  },
+  "tg_config_per_H": {
+    "128": "tgl_lr_scale 1.0, 50 ep",
+    "192": "tgl_lr_scale 0.25, 100 ep",
+    "256": "tgl_lr_scale 1.0, 50 ep",
+    "512": "tgl_lr_scale 0.25, 50 ep"
+  },
+  "seed42_test_wer": {
+    "128": {
+      "std": 19.53,
+      "tgl": 15.01,
+      "gap": -4.52
+    },
+    "192": {
+      "std": 15.91,
+      "tgl": 13.07,
+      "gap": -2.84
+    },
+    "256": {
+      "std": 13.45,
+      "tgl": 12.29,
+      "gap": -1.16
+    },
+    "512": {
+      "std": 11.77,
+      "tgl": 10.35,
+      "gap": -1.42
+    }
+  },
+  "exclusion": {
+    "criterion": "best validation WER > 35.0 (generalisation failure; decided after the run)",
+    "excluded": [
+      "scratch_tgl_h192_L5_tglscale0.25_s1337 (best val 54.11, test 60.28)"
+    ],
+    "note": "All 22 runs converged on training loss (0.001-0.447; the excluded run at 0.100): a generalisation failure, not a divergence. The run is reported, not deleted."
+  },
+  "metric_noise_floor": {
+    "source": "utterance-level bootstrap, 5000 resamples, AN4 test",
+    "n_utterances": 130,
+    "n_reference_words": 773,
+    "ci95_half_width_wer": 3.2,
+    "implication": "the 95% bootstrap half-width of test WER is about 3.2 points, so effects of about 1 WER point are within test-set noise",
+    "detail": {
+      "scratch_std_h128_L5.pt": {
+        "point_wer": 19.534282018111256,
+        "ci_lo": 16.381257640586796,
+        "ci_hi": 22.860800782404496,
+        "half_width": 3.23977157090885,
+        "boot_std": 1.671250274189262,
+        "n_utterances": 130,
+        "n_ref_words": 773
+      },
+      "scratch_tgl_h128_L5.pt": {
+        "point_wer": 15.00646830530401,
+        "ci_lo": 11.989562022853152,
+        "ci_hi": 18.308218050065875,
+        "half_width": 3.1593280136063617,
+        "boot_std": 1.631892224268472,
+        "n_utterances": 130,
+        "n_ref_words": 773
+      }
+    }
+  },
+  "runs": {
+    "128": {
+      "std": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 19.107143580913544,
+          "val_cer": 12.741312384605408,
+          "test_wer": 19.534282386302948,
+          "test_cer": 12.122789025306702
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 17.678572237491608,
+          "excluded_generalisation_failure": false,
+          "val_cer": 12.277992069721222,
+          "test_wer": 15.39456695318222,
+          "test_cer": 9.417273849248886
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 19.464285671710968,
+          "excluded_generalisation_failure": false,
+          "val_cer": 14.131273329257965,
+          "test_wer": 19.40491646528244,
+          "test_cer": 12.539023160934448
+        }
+      },
+      "tgl": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 15.535713732242584,
+          "val_cer": 11.119690537452698,
+          "test_wer": 15.006467700004578,
+          "test_cer": 9.469303488731384
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 21.964286267757416,
+          "excluded_generalisation_failure": false,
+          "val_cer": 14.90347534418106,
+          "test_wer": 17.852522432804108,
+          "test_cer": 11.030177772045135
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 21.071428060531616,
+          "excluded_generalisation_failure": false,
+          "val_cer": 15.135134756565094,
+          "test_wer": 19.534282386302948,
+          "test_cer": 12.226847559213638
+        }
+      }
+    },
+    "192": {
+      "std": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 16.428571939468384,
+          "val_cer": 10.424710065126419,
+          "test_wer": 15.912030637264252,
+          "test_cer": 9.677419811487198
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 15.535713732242584,
+          "excluded_generalisation_failure": false,
+          "val_cer": 10.115829855203629,
+          "test_wer": 14.87710177898407,
+          "test_cer": 9.469303488731384
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 13.928571343421936,
+          "excluded_generalisation_failure": false,
+          "val_cer": 9.884169697761536,
+          "test_wer": 14.23027217388153,
+          "test_cer": 10.041623562574387
+        },
+        "s0_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 18.392857909202576,
+          "val_cer": 12.200772017240524,
+          "test_wer": 17.593790590763092,
+          "test_cer": 10.926119238138199
+        },
+        "s1_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 15.714286267757416,
+          "val_cer": 12.35521212220192,
+          "test_wer": 13.842172920703888,
+          "test_cer": 8.688866347074509
+        },
+        "s2_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 16.249999403953552,
+          "val_cer": 11.891891807317734,
+          "test_wer": 16.946959495544434,
+          "test_cer": 9.729448705911636
+        },
+        "s3_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 13.928571343421936,
+          "val_cer": 9.11196917295456,
+          "test_wer": 14.87710177898407,
+          "test_cer": 9.105098992586136
+        }
+      },
+      "tgl": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 13.39285671710968,
+          "val_cer": 9.652509540319443,
+          "test_wer": 13.065977394580841,
+          "test_cer": 7.9604580998420715
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 54.10714149475098,
+          "excluded_generalisation_failure": true,
+          "val_cer": 34.13127362728119,
+          "test_wer": 60.284608602523804,
+          "test_cer": 34.59937870502472
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 15.714286267757416,
+          "excluded_generalisation_failure": false,
+          "val_cer": 11.891891807317734,
+          "test_wer": 15.523932874202728,
+          "test_cer": 9.781478345394135
+        },
+        "s0_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 14.464285969734192,
+          "val_cer": 8.803088963031769,
+          "test_wer": 13.065977394580841,
+          "test_cer": 8.584807813167572
+        },
+        "s1_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 15.17857164144516,
+          "val_cer": 10.73359027504921,
+          "test_wer": 13.065977394580841,
+          "test_cer": 8.584807813167572
+        },
+        "s2_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 19.285714626312256,
+          "val_cer": 14.749033749103546,
+          "test_wer": 19.016817212104797,
+          "test_cer": 11.966701596975327
+        },
+        "s3_paper_ckpt": {
+          "provenance": "original run, 50 epochs (checkpoint re-evaluated)",
+          "val_wer": 18.035714328289032,
+          "val_cer": 12.432432174682617,
+          "test_wer": 14.747735857963562,
+          "test_cer": 8.63683670759201
+        }
+      }
+    },
+    "256": {
+      "std": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 13.750000298023224,
+          "val_cer": 9.652509540319443,
+          "test_wer": 13.454075157642365,
+          "test_cer": 8.792924135923386
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 18.75,
+          "excluded_generalisation_failure": false,
+          "val_cer": 12.818533182144165,
+          "test_wer": 18.628719449043274,
+          "test_cer": 10.822060704231262
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 17.85714328289032,
+          "excluded_generalisation_failure": false,
+          "val_cer": 12.277992069721222,
+          "test_wer": 16.946959495544434,
+          "test_cer": 9.93756577372551
+        }
+      },
+      "tgl": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 11.785714328289032,
+          "val_cer": 7.8764475882053375,
+          "test_wer": 12.289780378341675,
+          "test_cer": 7.023933529853821
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 14.464285969734192,
+          "excluded_generalisation_failure": false,
+          "val_cer": 9.575289487838745,
+          "test_wer": 12.677878141403198,
+          "test_cer": 8.480749279260635
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 13.39285671710968,
+          "excluded_generalisation_failure": false,
+          "val_cer": 8.880309015512466,
+          "test_wer": 13.971540331840515,
+          "test_cer": 8.272632956504822
+        }
+      }
+    },
+    "512": {
+      "std": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 12.5,
+          "val_cer": 8.725868910551071,
+          "test_wer": 11.772315949201584,
+          "test_cer": 6.815817207098007
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 13.39285671710968,
+          "excluded_generalisation_failure": false,
+          "val_cer": 9.034749120473862,
+          "test_wer": 12.0310477912426,
+          "test_cer": 6.607700884342194
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 11.964286118745804,
+          "excluded_generalisation_failure": false,
+          "val_cer": 8.803088963031769,
+          "test_wer": 10.090556740760803,
+          "test_cer": 6.607700884342194
+        }
+      },
+      "tgl": {
+        "42_paper_ckpt": {
+          "provenance": "original run (released checkpoint, re-evaluated)",
+          "val_wer": 10.357142984867096,
+          "val_cer": 6.254826486110687,
+          "test_wer": 10.349288582801819,
+          "test_cer": 5.723205208778381
+        },
+        "1337": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 12.321428954601288,
+          "excluded_generalisation_failure": false,
+          "val_cer": 9.343629330396652,
+          "test_wer": 11.642949283123016,
+          "test_cer": 6.503642350435257
+        },
+        "2024": {
+          "provenance": "rerun (A100, torch 2.13)",
+          "val_wer": 12.5,
+          "excluded_generalisation_failure": false,
+          "val_cer": 8.803088963031769,
+          "test_wer": 14.23027217388153,
+          "test_cer": 8.792924135923386
+        }
+      }
+    }
+  },
+  "analyses": {
+    "val_wer": {
+      "per_H": {
+        "128": {
+          "n_pairs": 3,
+          "deltas": [
+            4.2857,
+            1.6071,
+            -3.5714
+          ],
+          "mean": 0.774,
+          "sd": 3.994,
+          "ci95": [
+            -9.149,
+            10.697
+          ],
+          "tgl_wins": 1,
+          "published_gap": -4.52,
+          "significant": false
+        },
+        "192": {
+          "n_pairs": 6,
+          "deltas": [
+            1.7857,
+            -3.0357,
+            -3.9286,
+            -0.5357,
+            3.0357,
+            4.1071
+          ],
+          "mean": 0.238,
+          "sd": 3.282,
+          "ci95": [
+            -3.207,
+            3.683
+          ],
+          "tgl_wins": 3,
+          "published_gap": -2.84,
+          "significant": false
+        },
+        "256": {
+          "n_pairs": 3,
+          "deltas": [
+            -4.2857,
+            -4.4643,
+            -1.9643
+          ],
+          "mean": -3.571,
+          "sd": 1.395,
+          "ci95": [
+            -7.036,
+            -0.107
+          ],
+          "tgl_wins": 3,
+          "published_gap": -1.16,
+          "significant": true
+        },
+        "512": {
+          "n_pairs": 3,
+          "deltas": [
+            -1.0714,
+            0.5357,
+            -2.1429
+          ],
+          "mean": -0.893,
+          "sd": 1.348,
+          "ci95": [
+            -4.242,
+            2.457
+          ],
+          "tgl_wins": 2,
+          "published_gap": -1.42,
+          "significant": false
+        }
+      },
+      "pooled": {
+        "n_pairs": 15,
+        "mean": -0.643,
+        "sd": 3.046,
+        "ci95": [
+          -2.342,
+          1.056
+        ],
+        "tgl_wins": 9,
+        "significant": false
+      }
+    },
+    "val_cer": {
+      "per_H": {
+        "128": {
+          "n_pairs": 3,
+          "deltas": [
+            2.6255,
+            1.0039,
+            -1.6216
+          ],
+          "mean": 0.669,
+          "sd": 2.143,
+          "ci95": [
+            -4.655,
+            5.994
+          ],
+          "tgl_wins": 1,
+          "published_gap": -4.52,
+          "significant": false
+        },
+        "192": {
+          "n_pairs": 6,
+          "deltas": [
+            2.0077,
+            -0.7722,
+            -3.3977,
+            -1.6216,
+            2.8571,
+            3.3205
+          ],
+          "mean": 0.399,
+          "sd": 2.722,
+          "ci95": [
+            -2.458,
+            3.256
+          ],
+          "tgl_wins": 3,
+          "published_gap": -2.84,
+          "significant": false
+        },
+        "256": {
+          "n_pairs": 3,
+          "deltas": [
+            -3.2432,
+            -3.3977,
+            -1.7761
+          ],
+          "mean": -2.806,
+          "sd": 0.895,
+          "ci95": [
+            -5.029,
+            -0.582
+          ],
+          "tgl_wins": 3,
+          "published_gap": -1.16,
+          "significant": true
+        },
+        "512": {
+          "n_pairs": 3,
+          "deltas": [
+            0.3089,
+            0.0,
+            -2.471
+          ],
+          "mean": -0.721,
+          "sd": 1.524,
+          "ci95": [
+            -4.506,
+            3.065
+          ],
+          "tgl_wins": 1,
+          "published_gap": -1.42,
+          "significant": false
+        }
+      },
+      "pooled": {
+        "n_pairs": 15,
+        "mean": -0.412,
+        "sd": 2.351,
+        "ci95": [
+          -1.723,
+          0.899
+        ],
+        "tgl_wins": 8,
+        "significant": false
+      }
+    },
+    "test_wer": {
+      "per_H": {
+        "128": {
+          "n_pairs": 3,
+          "deltas": [
+            2.458,
+            0.1294,
+            -4.5278
+          ],
+          "mean": -0.647,
+          "sd": 3.557,
+          "ci95": [
+            -9.484,
+            8.19
+          ],
+          "tgl_wins": 1,
+          "published_gap": -4.52,
+          "significant": false
+        },
+        "192": {
+          "n_pairs": 6,
+          "deltas": [
+            1.2937,
+            -2.8461,
+            -4.5278,
+            -0.7762,
+            2.0699,
+            -0.1294
+          ],
+          "mean": -0.819,
+          "sd": 2.496,
+          "ci95": [
+            -3.439,
+            1.801
+          ],
+          "tgl_wins": 4,
+          "published_gap": -2.84,
+          "significant": false
+        },
+        "256": {
+          "n_pairs": 3,
+          "deltas": [
+            -5.9508,
+            -2.9754,
+            -1.1643
+          ],
+          "mean": -3.364,
+          "sd": 2.417,
+          "ci95": [
+            -9.367,
+            2.64
+          ],
+          "tgl_wins": 3,
+          "published_gap": -1.16,
+          "significant": false
+        },
+        "512": {
+          "n_pairs": 3,
+          "deltas": [
+            -0.3881,
+            4.1397,
+            -1.423
+          ],
+          "mean": 0.776,
+          "sd": 2.958,
+          "ci95": [
+            -6.574,
+            8.126
+          ],
+          "tgl_wins": 2,
+          "published_gap": -1.42,
+          "significant": false
+        }
+      },
+      "pooled": {
+        "n_pairs": 15,
+        "mean": -0.975,
+        "sd": 2.834,
+        "ci95": [
+          -2.555,
+          0.606
+        ],
+        "tgl_wins": 10,
+        "significant": false
+      }
+    },
+    "test_cer": {
+      "per_H": {
+        "128": {
+          "n_pairs": 3,
+          "deltas": [
+            1.6129,
+            -0.3122,
+            -2.6535
+          ],
+          "mean": -0.451,
+          "sd": 2.137,
+          "ci95": [
+            -5.759,
+            4.857
+          ],
+          "tgl_wins": 2,
+          "published_gap": -4.52,
+          "significant": false
+        },
+        "192": {
+          "n_pairs": 6,
+          "deltas": [
+            -0.2601,
+            -1.717,
+            -2.3413,
+            -0.1041,
+            2.2373,
+            -0.4683
+          ],
+          "mean": -0.442,
+          "sd": 1.585,
+          "ci95": [
+            -2.106,
+            1.221
+          ],
+          "tgl_wins": 5,
+          "published_gap": -2.84,
+          "significant": false
+        },
+        "256": {
+          "n_pairs": 3,
+          "deltas": [
+            -2.3413,
+            -1.6649,
+            -1.769
+          ],
+          "mean": -1.925,
+          "sd": 0.364,
+          "ci95": [
+            -2.83,
+            -1.02
+          ],
+          "tgl_wins": 3,
+          "published_gap": -1.16,
+          "significant": true
+        },
+        "512": {
+          "n_pairs": 3,
+          "deltas": [
+            -0.1041,
+            2.1852,
+            -1.0926
+          ],
+          "mean": 0.33,
+          "sd": 1.681,
+          "ci95": [
+            -3.848,
+            4.507
+          ],
+          "tgl_wins": 2,
+          "published_gap": -1.42,
+          "significant": false
+        }
+      },
+      "pooled": {
+        "n_pairs": 15,
+        "mean": -0.586,
+        "sd": 1.596,
+        "ci95": [
+          -1.477,
+          0.304
+        ],
+        "tgl_wins": 12,
+        "significant": false
+      }
+    }
+  }
+}

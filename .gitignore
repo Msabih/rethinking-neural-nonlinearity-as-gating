@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Pixi / conda
+.pixi/
+pixi.lock
+
+# Outputs of the reproduction scripts
+repro_outputs/
+experiments/*/results/
+experiments/*/logs/
+experiments/fig3c_ds2_an4/checkpoints_scratch/
+
+# Datasets and caches
+data/cifar10/
+data/cifar-10-*
+data/mnist/
+data/svhn/
+data/ffcv/
+*.tar.gz
+.cache/
+
+# Checkpoints downloaded from the Hugging Face Hub (Fig. 3(a)/(b) ship with the repo)
+data/checkpoints/fig3c_ds2_an4/
+data/checkpoints/fig3d_ds2_an4/
+data/checkpoints/fig3d_mamba_hippocampus/
+*.part
+
+# Fig. 3(c): deepspeech.pytorch clone and AN4 manifests (they embed local paths);
+# rebuild with `python experiments/fig3c_ds2_an4/make_manifests.py` after setting AN4_DIR.
+experiments/fig3c_ds2_an4/upstream
+experiments/fig3c_ds2_an4/manifests/
+experiments/fig3d_mambamim/external/
+experiments/fig3d_mambamim/data/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log

@@ -1,0 +1,128 @@
+{
+  "model": "vit_base_patch16_224",
+  "dataset": "imagenet",
+  "source": "timm",
+  "baseline_accuracy": 0.81096,
+  "tgl_accuracy": 0.80008,
+  "delta_accuracy": -0.01088,
+  "delta_accuracy_pct": -1.088,
+  "num_samples": 50000,
+  "baseline_time": 405.6982321739197,
+  "tgl_time": 572.2490856647491,
+  "conversion_stats": {
+    "num_activations_replaced": 12,
+    "activation_breakdown": {
+      "GELU": 12
+    },
+    "layer_names": [
+      "blocks.0.mlp.act",
+      "blocks.1.mlp.act",
+      "blocks.2.mlp.act",
+      "blocks.3.mlp.act",
+      "blocks.4.mlp.act",
+      "blocks.5.mlp.act",
+      "blocks.6.mlp.act",
+      "blocks.7.mlp.act",
+      "blocks.8.mlp.act",
+      "blocks.9.mlp.act",
+      "blocks.10.mlp.act",
+      "blocks.11.mlp.act"
+    ],
+    "configs_used": [
+      {
+        "name": "blocks.0.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.1.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.2.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.3.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.4.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.5.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.6.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.7.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.8.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.9.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.10.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      },
+      {
+        "name": "blocks.11.mlp.act",
+        "original": "GELU",
+        "K": 2,
+        "mode": "soft",
+        "activation_type": "gelu"
+      }
+    ]
+  },
+  "functional_verification": {
+    "max_error": 1.5013928413391113,
+    "mean_error": 0.17040705680847168,
+    "rms_error": 0.22291706502437592,
+    "relative_error": 2.5199570655822754,
+    "passed": false,
+    "threshold": 0.001
+  },
+  "status": "\u274c FAIL",
+  "device": "cuda"
+}

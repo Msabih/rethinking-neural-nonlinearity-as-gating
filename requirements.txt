@@ -1,0 +1,33 @@
+# Core (the paper used PyTorch 2.10 with CUDA 12.8 and Python 3.11)
+torch>=2.10
+torchvision
+numpy
+scipy
+tqdm
+triton>=3.0          # optional: fused GPU kernels; everything falls back to PyTorch without it
+matplotlib           # scripts/make_figures.py
+
+# Table 4 (vision conversion)
+timm
+
+# Tables 6-7 (LLM conversion)
+transformers>=5.0
+datasets
+sentencepiece
+tokenizers
+
+# Fig. 3(c) DeepSpeech2 / AN4 (requirements of the deepspeech.pytorch upstream)
+torchaudio
+librosa
+soundfile
+omegaconf
+hydra-core
+pytorch-lightning
+torchmetrics
+levenshtein
+sox
+
+# Fig. 3(d) MambaMIM: see pixi.toml (`pixi install -e mamba`), needs a CUDA toolchain
+# nibabel
+# mamba-ssm
+# causal-conv1d

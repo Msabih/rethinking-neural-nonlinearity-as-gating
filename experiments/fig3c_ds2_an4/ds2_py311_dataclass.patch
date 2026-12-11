@@ -1,0 +1,50 @@
+diff --git a/deepspeech_pytorch/configs/inference_config.py b/deepspeech_pytorch/configs/inference_config.py
+index f1bb4cd..1672389 100644
+--- a/deepspeech_pytorch/configs/inference_config.py
++++ b/deepspeech_pytorch/configs/inference_config.py
+@@ -1,4 +1,4 @@
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ 
+ from deepspeech_pytorch.enums import DecoderType
+ 
+@@ -25,10 +25,8 @@ class ModelConfig:
+ 
+ @dataclass
+ class InferenceConfig:
+-    lm: LMConfig = LMConfig()
+-    model: ModelConfig = ModelConfig()
+-
+-
++    lm: LMConfig = field(default_factory=LMConfig)
++    model: ModelConfig = field(default_factory=ModelConfig)
+ @dataclass
+ class TranscribeConfig(InferenceConfig):
+     audio_path: str = ''  # Audio file to predict on
+diff --git a/deepspeech_pytorch/configs/train_config.py b/deepspeech_pytorch/configs/train_config.py
+index c81ea23..3eef488 100644
+--- a/deepspeech_pytorch/configs/train_config.py
++++ b/deepspeech_pytorch/configs/train_config.py
+@@ -38,8 +38,8 @@ class DataConfig:
+     batch_size: int = 64  # Batch size for training
+     num_workers: int = 4  # Number of workers used in data-loading
+     labels_path: str = 'labels.json'  # Contains tokens for model output
+-    spect: SpectConfig = SpectConfig()
+-    augmentation: AugmentationConfig = AugmentationConfig()
++    spect: SpectConfig = field(default_factory=SpectConfig)
++    augmentation: AugmentationConfig = field(default_factory=AugmentationConfig)
+     prepare_data_per_node: bool = True
+ 
+ 
+@@ -84,8 +84,8 @@ class DeepSpeechConfig:
+     optim: Any = MISSING
+     model: Any = MISSING
+     checkpoint: ModelCheckpointConf = MISSING
+-    trainer: DeepSpeechTrainerConf = DeepSpeechTrainerConf()
+-    data: DataConfig = DataConfig()
+-    augmentation: AugmentationConfig = AugmentationConfig()
++    trainer: DeepSpeechTrainerConf = field(default_factory=DeepSpeechTrainerConf)
++    data: DataConfig = field(default_factory=DataConfig)
++    augmentation: AugmentationConfig = field(default_factory=AugmentationConfig)
+     seed: int = 123456  # Seed for generators
+     load_auto_checkpoint: bool = False  # Automatically load the latest checkpoint from save folder

@@ -1,0 +1,337 @@
+{
+  "description": "Plot-ready summary of Fig. 3(b): one entry per plotted series with mean, std, n_seeds and per-seed values at every point. Regenerate with scripts/aggregate_results.py.",
+  "panel": "b",
+  "title": "ResNet depth scan (Fig. 3b)",
+  "dataset": "CIFAR-10",
+  "x_axis": {
+    "key": "depth",
+    "name": "depth",
+    "label": "ResNet depth"
+  },
+  "y_axis": {
+    "key": "mean",
+    "label": "best test accuracy (%)"
+  },
+  "band": {
+    "default": "band_lo / band_hi = mean ± 1 sample std across seeds",
+    "alternatives": "sem, and ci95_lo / ci95_hi (Student t, df = n - 1)"
+  },
+  "seeds": {
+    "42": "original run (checkpoint released)",
+    "1337": "rerun",
+    "2024": "rerun"
+  },
+  "multi_seed_complete": true,
+  "coverage_warnings": [
+    "none -- every plotted point is n=3"
+  ],
+  "epochs": 200,
+  "series": [
+    {
+      "method": "ReLU",
+      "label": "ReLU baseline",
+      "n_seeds": [
+        3
+      ],
+      "points": [
+        {
+          "depth": 14,
+          "x": 14,
+          "mean": 90.7333,
+          "std": 0.2442,
+          "n_seeds": 3,
+          "band_lo": 90.4891,
+          "band_hi": 90.9775,
+          "sem": 0.141,
+          "ci95_lo": 90.1267,
+          "ci95_hi": 91.34,
+          "per_seed": {
+            "1337": 90.93,
+            "2024": 90.46,
+            "42": 90.81
+          },
+          "total_params": 172506
+        },
+        {
+          "depth": 20,
+          "x": 20,
+          "mean": 91.9067,
+          "std": 0.1973,
+          "n_seeds": 3,
+          "band_lo": 91.7094,
+          "band_hi": 92.104,
+          "sem": 0.1139,
+          "ci95_lo": 91.4165,
+          "ci95_hi": 92.3969,
+          "per_seed": {
+            "1337": 91.68,
+            "2024": 92.04,
+            "42": 92.0
+          },
+          "total_params": 269722
+        },
+        {
+          "depth": 26,
+          "x": 26,
+          "mean": 92.37,
+          "std": 0.1249,
+          "n_seeds": 3,
+          "band_lo": 92.2451,
+          "band_hi": 92.4949,
+          "sem": 0.0721,
+          "ci95_lo": 92.0597,
+          "ci95_hi": 92.6803,
+          "per_seed": {
+            "1337": 92.23,
+            "2024": 92.41,
+            "42": 92.47
+          },
+          "total_params": 366938
+        },
+        {
+          "depth": 32,
+          "x": 32,
+          "mean": 92.6967,
+          "std": 0.215,
+          "n_seeds": 3,
+          "band_lo": 92.4816,
+          "band_hi": 92.9117,
+          "sem": 0.1241,
+          "ci95_lo": 92.1625,
+          "ci95_hi": 93.2308,
+          "per_seed": {
+            "1337": 92.75,
+            "2024": 92.88,
+            "42": 92.46
+          },
+          "total_params": 464154
+        }
+      ]
+    },
+    {
+      "method": "TGL_K2",
+      "label": "TGW K=2 (module gating)",
+      "n_seeds": [
+        3
+      ],
+      "points": [
+        {
+          "depth": 14,
+          "x": 14,
+          "mean": 91.61,
+          "std": 0.1039,
+          "n_seeds": 3,
+          "band_lo": 91.5061,
+          "band_hi": 91.7139,
+          "sem": 0.06,
+          "ci95_lo": 91.3518,
+          "ci95_hi": 91.8682,
+          "per_seed": {
+            "1337": 91.49,
+            "2024": 91.67,
+            "42": 91.67
+          },
+          "total_params": 343026
+        },
+        {
+          "depth": 20,
+          "x": 20,
+          "mean": 92.7833,
+          "std": 0.2579,
+          "n_seeds": 3,
+          "band_lo": 92.5254,
+          "band_hi": 93.0413,
+          "sem": 0.1489,
+          "ci95_lo": 92.1425,
+          "ci95_hi": 93.4241,
+          "per_seed": {
+            "1337": 92.57,
+            "2024": 92.71,
+            "42": 93.07
+          },
+          "total_params": 537022
+        },
+        {
+          "depth": 26,
+          "x": 26,
+          "mean": 93.0933,
+          "std": 0.1002,
+          "n_seeds": 3,
+          "band_lo": 92.9932,
+          "band_hi": 93.1935,
+          "sem": 0.0578,
+          "ci95_lo": 92.8445,
+          "ci95_hi": 93.3422,
+          "per_seed": {
+            "1337": 92.98,
+            "2024": 93.13,
+            "42": 93.17
+          },
+          "total_params": 731018
+        },
+        {
+          "depth": 32,
+          "x": 32,
+          "mean": 93.4467,
+          "std": 0.0814,
+          "n_seeds": 3,
+          "band_lo": 93.3652,
+          "band_hi": 93.5281,
+          "sem": 0.047,
+          "ci95_lo": 93.2443,
+          "ci95_hi": 93.649,
+          "per_seed": {
+            "1337": 93.39,
+            "2024": 93.41,
+            "42": 93.54
+          },
+          "total_params": 925014
+        }
+      ]
+    },
+    {
+      "method": "TGL_K3",
+      "label": "TGW K=3 (module gating)",
+      "n_seeds": [
+        3
+      ],
+      "points": [
+        {
+          "depth": 14,
+          "x": 14,
+          "mean": 91.7133,
+          "std": 0.3323,
+          "n_seeds": 3,
+          "band_lo": 91.381,
+          "band_hi": 92.0456,
+          "sem": 0.1919,
+          "ci95_lo": 90.8878,
+          "ci95_hi": 92.5389,
+          "per_seed": {
+            "1337": 91.89,
+            "2024": 91.92,
+            "42": 91.33
+          },
+          "total_params": 513534
+        },
+        {
+          "depth": 20,
+          "x": 20,
+          "mean": 92.7767,
+          "std": 0.132,
+          "n_seeds": 3,
+          "band_lo": 92.6446,
+          "band_hi": 92.9087,
+          "sem": 0.0762,
+          "ci95_lo": 92.4486,
+          "ci95_hi": 93.1047,
+          "per_seed": {
+            "1337": 92.75,
+            "2024": 92.66,
+            "42": 92.92
+          },
+          "total_params": 804304
+        },
+        {
+          "depth": 26,
+          "x": 26,
+          "mean": 93.26,
+          "std": 0.1852,
+          "n_seeds": 3,
+          "band_lo": 93.0748,
+          "band_hi": 93.4452,
+          "sem": 0.1069,
+          "ci95_lo": 92.7999,
+          "ci95_hi": 93.7201,
+          "per_seed": {
+            "1337": 93.44,
+            "2024": 93.27,
+            "42": 93.07
+          },
+          "total_params": 1095074
+        },
+        {
+          "depth": 32,
+          "x": 32,
+          "mean": 93.3467,
+          "std": 0.0666,
+          "n_seeds": 3,
+          "band_lo": 93.2801,
+          "band_hi": 93.4132,
+          "sem": 0.0384,
+          "ci95_lo": 93.1813,
+          "ci95_hi": 93.5121,
+          "per_seed": {
+            "1337": 93.29,
+            "2024": 93.33,
+            "42": 93.42
+          },
+          "total_params": 1385844
+        }
+      ]
+    },
+    {
+      "method": "TGL_K2_perconn",
+      "label": "TGW K=2 (per-connection)",
+      "n_seeds": [
+        3
+      ],
+      "points": [
+        {
+          "depth": 14,
+          "x": 14,
+          "mean": 91.4367,
+          "std": 0.2888,
+          "n_seeds": 3,
+          "band_lo": 91.1478,
+          "band_hi": 91.7255,
+          "sem": 0.1668,
+          "ci95_lo": 90.7191,
+          "ci95_hi": 92.1543,
+          "per_seed": {
+            "1337": 91.28,
+            "2024": 91.26,
+            "42": 91.77
+          },
+          "total_params": 343802
+        },
+        {
+          "depth": 20,
+          "x": 20,
+          "mean": 92.5967,
+          "std": 0.105,
+          "n_seeds": 3,
+          "band_lo": 92.4916,
+          "band_hi": 92.7017,
+          "sem": 0.0606,
+          "ci95_lo": 92.3357,
+          "ci95_hi": 92.8576,
+          "per_seed": {
+            "1337": 92.49,
+            "2024": 92.7,
+            "42": 92.6
+          },
+          "total_params": 538234
+        },
+        {
+          "depth": 26,
+          "x": 26,
+          "mean": 93.1,
+          "std": 0.2326,
+          "n_seeds": 3,
+          "band_lo": 92.8674,
+          "band_hi": 93.3326,
+          "sem": 0.1343,
+          "ci95_lo": 92.5222,
+          "ci95_hi": 93.6778,
+          "per_seed": {
+            "1337": 93.35,
+            "2024": 92.89,
+            "42": 93.06
+          },
+          "total_params": 732666
+        }
+      ]
+    }
+  ]
+}

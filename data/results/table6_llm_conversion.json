@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "experiment": "exact softmax→sigmoid (Bridle identity) + TGL activation replacement on pretrained Transformers",
+    "script": "experiments/table6_llm_conversion/convert_and_eval.py",
+    "invocation": "python experiments/table6_llm_conversion/convert_and_eval.py --models gpt2 smollm_135m opt_125m tinyllama --max_tokens 200000 --owt_chunks 32 --also_swap_act",
+    "args": {
+      "models": [
+        "gpt2",
+        "smollm_135m",
+        "opt_125m",
+        "tinyllama"
+      ],
+      "max_tokens": 200000,
+      "owt_chunks": 32,
+      "also_swap_act": true
+    },
+    "date_iso": "2026-04-30T12:51:16",
+    "platform": "Linux-6.8.0-107-generic-x86_64-with-glibc2.35",
+    "torch_version": "2.10.0+cu128",
+    "transformers_version": "5.3.0",
+    "description": "Per-model PPL: softmax baseline vs LSE-θ sigmoid (Bridle identity) vs TGL activation replacement vs full conversion (LSE-θ + TGL). No fine-tuning, no calibration, just architectural rewrite. Δ values demonstrate the algebraic exactness of softmax = σ(z_i − LSE(z_{−i})) and the init-equivalence of TGK2(silu)/TGLActivation(relu, mode=hard); GELU uses the Hendrycks-Gimpel approximation sigma(1.702 x)."
+  },
+  "results": [
+    {
+      "model": "gpt2",
+      "hf": "gpt2",
+      "activation": "gelu",
+      "seq_len": 1024,
+      "softmax_wt2": 29.24889366756522,
+      "softmax_owt": 21.036692293202574,
+      "lsetheta_wt2": 29.248893846372393,
+      "lsetheta_owt": 21.036694174029513,
+      "n_act_swapped": 12,
+      "post_swap_audit": {
+        "tg_modules_found": 12,
+        "residual_pollutants": [],
+        "expected_activation_kind": "gelu"
+      },
+      "tglact_wt2": 29.313518708280853,
+      "tglact_owt": 21.215278715044548,
+      "both_wt2": 29.31351895916399,
+      "both_owt": 21.215276344052523
+    },
+    {
+      "model": "smollm_135m",
+      "hf": "HuggingFaceTB/SmolLM-135M",
+      "activation": "silu",
+      "seq_len": 1024,
+      "softmax_wt2": 20.29477706179153,
+      "softmax_owt": 21.715390702595645,
+      "lsetheta_wt2": 20.294776962537142,
+      "lsetheta_owt": 21.715390217218847,
+      "n_act_swapped": 30,
+      "post_swap_audit": {
+        "tg_modules_found": 30,
+        "residual_pollutants": [],
+        "expected_activation_kind": "silu"
+      },
+      "tglact_wt2": 20.294776838469144,
+      "tglact_owt": 21.715390540803376,
+      "both_wt2": 20.294776912909935,
+      "both_owt": 21.715389893634317
+    },
+    {
+      "model": "opt_125m",
+      "hf": "facebook/opt-125m",
+      "activation": "relu",
+      "seq_len": 1024,
+      "softmax_wt2": 52.82222590607277,
+      "softmax_owt": 19.622364023480255,
+      "lsetheta_wt2": 52.82222538940404,
+      "lsetheta_owt": 19.62236475447029,
+      "n_act_swapped": 12,
+      "post_swap_audit": {
+        "tg_modules_found": 12,
+        "residual_pollutants": [],
+        "expected_activation_kind": "relu"
+      },
+      "tglact_wt2": 52.82222590607277,
+      "tglact_owt": 19.622364023480255,
+      "both_wt2": 52.82222538940404,
+      "both_owt": 19.62236475447029
+    },
+    {
+      "model": "tinyllama",
+      "hf": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+      "activation": "silu",
+      "seq_len": 1024,
+      "softmax_wt2": 10.160002025315608,
+      "softmax_owt": 9.342638725035773,
+      "lsetheta_wt2": 10.160001565693413,
+      "lsetheta_owt": 9.342639107880236,
+      "n_act_swapped": 22,
+      "post_swap_audit": {
+        "tg_modules_found": 22,
+        "residual_pollutants": [],
+        "expected_activation_kind": "silu"
+      },
+      "tglact_wt2": 10.160001509793421,
+      "tglact_owt": 9.342639560332804,
+      "both_wt2": 10.160001727182289,
+      "both_owt": 9.34263903827215
+    }
+  ],
+  "columns": {
+    "softmax_wt2": "PPL on WikiText-2, original softmax model",
+    "softmax_owt": "PPL on OpenWebText slice, original softmax model",
+    "lsetheta_wt2": "PPL on WT-2, softmax replaced by σ(z_i − LSE(z_{−i}))",
+    "lsetheta_owt": "PPL on OWT, softmax replaced by σ(z_i − LSE(z_{−i}))",
+    "tglact_wt2": "PPL on WT-2, GELU/SiLU/ReLU replaced by TG init-equivalent",
+    "tglact_owt": "PPL on OWT, GELU/SiLU/ReLU replaced by TG init-equivalent",
+    "both_wt2": "PPL on WT-2, full conversion (LSE-θ sigmoid + TG activations)",
+    "both_owt": "PPL on OWT, full conversion (LSE-θ sigmoid + TG activations)",
+    "n_act_swapped": "number of activation modules replaced",
+    "post_swap_audit": "structural audit; tg_modules_found and residual_pollutants list"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "experiment": "DeepSpeech2 + TGL-LSTM on AN4",
+    "model": "DeepSpeech2 (5-layer bi-LSTM, CTC)",
+    "dataset": "AN4 (CMU)",
+    "dataset_splits": {
+      "train": 853,
+      "val": 95,
+      "test": 130
+    },
+    "seed": 42,
+    "optimizer": "AdamW",
+    "main_lr": 0.0003,
+    "tgl_lr_scale": 0.25,
+    "tgl_lr": 7.5e-05,
+    "tgl_weight_decay": 0.0,
+    "main_weight_decay": 1e-05,
+    "lr_scheduler": "ExponentialLR(gamma=0.99)",
+    "batch_size": 8,
+    "gradient_clip": 400.0,
+    "tgl_params_per_unit": "5 gates x 2 (theta, log_tau) = 10 per unit per layer per direction",
+    "notes": {
+      "H128_192_256_512": "from scratch, 50 epochs",
+      "H192_best": "from scratch, 100 epochs, tgl_lr_scale=0.25",
+      "H1024": "transfer from pretrained + full fine-tune, 50 epochs"
+    }
+  },
+  "results": [
+    {
+      "H": 128,
+      "std_wer": 19.53,
+      "tgl_wer": 15.01,
+      "delta": -4.52,
+      "overhead_pct": 0.46,
+      "std_params": 2789536,
+      "tgl_params": 2802336,
+      "tgl_extra": 12800,
+      "epochs": 50,
+      "method": "from_scratch"
+    },
+    {
+      "H": 192,
+      "std_wer": 15.91,
+      "tgl_wer": 13.07,
+      "delta": -2.84,
+      "overhead_pct": 0.39,
+      "std_params": 4943456,
+      "tgl_params": 4962656,
+      "tgl_extra": 19200,
+      "epochs": 100,
+      "method": "from_scratch"
+    },
+    {
+      "H": 256,
+      "std_wer": 13.45,
+      "tgl_wer": 12.29,
+      "delta": -1.16,
+      "overhead_pct": 0.33,
+      "std_params": 7687200,
+      "tgl_params": 7712800,
+      "tgl_extra": 25600,
+      "epochs": 50,
+      "method": "from_scratch"
+    },
+    {
+      "H": 512,
+      "std_wer": 11.77,
+      "tgl_wer": 10.35,
+      "delta": -1.42,
+      "overhead_pct": 0.1,
+      "std_params": 24560416,
+      "tgl_params": 24611616,
+      "tgl_extra": 51200,
+      "epochs": 50,
+      "method": "from_scratch"
+    },
+    {
+      "H": 1024,
+      "std_wer": 9.57,
+      "tgl_wer": 8.02,
+      "delta": -1.55,
+      "overhead_pct": 0.12,
+      "std_params": 86618400,
+      "tgl_params": 86720800,
+      "tgl_extra": 102400,
+      "epochs": 50,
+      "method": "transfer_from_pretrained"
+    }
+  ],
+  "checkpoints_dir": "data/checkpoints/fig3c_ds2_an4/",
+  "results_json": "experiments/fig3c_ds2_an4/results/results_scratch.json (written by train.py)",
+  "description": {
+    "task": "Automatic Speech Recognition (ASR) on AN4 (Carnegie Mellon census-style utterances, 853 train / 95 val / 130 test, 16 kHz mono).",
+    "model": "DeepSpeech2: 2-layer CNN spectrogram front-end followed by 5 stacked bidirectional LSTM layers with batch normalization, CTC loss, and greedy decoding. Architecture follows Sean Naren's PyTorch implementation (github.com/SeanNaren/deepspeech.pytorch, V3.0 release).",
+    "metric": "Word Error Rate (WER, lower is better) computed via Levenshtein distance on greedy-decoded output vs. reference transcripts.",
+    "baseline": "Standard nn.LSTM with fixed sigmoid (tau=1, theta=0) and tanh (tau=2, theta=0) gate activations.",
+    "tgl_modification": "Each LSTM gate activation receives per-unit learnable parameters (tau, theta): gate = sigma(tau * (pre - theta)) for sigmoid gates; gate = 2*sigma(tau * (pre - theta)) - 1 for tanh gates. At initialization tau and theta recover the standard activation exactly (equivalence init). This adds 10 scalar parameters per hidden unit per layer per direction (5 gates x 2 params each), totaling 100*H additional parameters for a 5-layer bi-LSTM.",
+    "training_protocol_from_scratch": "Both standard and TGL models are trained from random initialization (uniform[-1/sqrt(H), 1/sqrt(H)] matching nn.LSTMCell defaults) with AdamW optimizer. Main weights use lr=3e-4, weight_decay=1e-5. TGL gating parameters (theta, log_tau) use lr=7.5e-5 (0.25x main), weight_decay=0. Learning rate decays via ExponentialLR(gamma=0.99). Gradient clipping at max_norm=400. Batch size 8. Seed 42. Trained for 50 epochs (100 for H=192).",
+    "training_protocol_transfer": "For H=1024, the pretrained DeepSpeech2 checkpoint (WER 9.573%) is loaded, LSTM layers are converted to TGL-LSTM with equivalence initialization (output unchanged), then all parameters (weights + tau/theta) are fine-tuned jointly with the same split-LR protocol for 50 epochs.",
+    "key_finding": "Per-unit (tau, theta) improves WER by 1.2--4.5 points across all hidden sizes (H=128 to 1024) at less than 0.5% parameter overhead. Gains are largest in the capacity-constrained regime (small H) and persist at full model width (H=1024), demonstrating that standard LSTM gate activations are suboptimal and benefit from per-unit shape adaptation.",
+    "ablations_performed": {
+      "K2_independent_weights": "Two independent LSTM branches blended per-unit. Modest additional gain at H=128 (14.10% vs 15.01% K=1) but at ~2x LSTM parameter cost. Best at mid-range H.",
+      "L4_output_affine": "Per-unit (s, c) added to each gate: gate = c + s * sigma(tau*(pre-theta)). Did not improve over plain (tau, theta) at H=128 (18.24% vs 15.01%), likely due to overfitting on small dataset.",
+      "per_connection_gating": "Per-weight (tau, theta) on each W_ji element. Failed to train (90% WER) due to fundamentally different forward computation (mean-of-per-connection-sigmoids).",
+      "retrofit_frozen_weights": "Transfer from pretrained H=1024, freeze all weights, train only (tau, theta). Overfit on 853 samples (val 3.93% but test 13.20%). Joint training of weights + gating is essential."
+    },
+    "hardware": "NVIDIA RTX 4000 Ada Generation (20 GB). Custom Triton TGL-LSTM kernel (forward + backward with gradcheck verification) provides 2.6x speedup over pure-Python cell loop.",
+    "reproducibility": "All runs use seed 42. Checkpoints are on the Hugging Face Hub (scripts/download_checkpoints.py fig3c)."
+  }
+}

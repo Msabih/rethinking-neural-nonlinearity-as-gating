@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-gating"
+version = "1.0.0"
+description = "Threshold Gating (TG): code for 'Rethinking Neural Nonlinearity as Gating' (NeurIPS 2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Muhammad Sabih"},
+    {name = "Frank Hannig"},
+    {name = "Jürgen Teich"},
+]
+dependencies = [
+    "torch>=2.10",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+triton = ["triton>=3.0"]                      # fused GPU kernels (optional)
+vision = ["timm"]                             # Table 4
+llm = ["transformers>=5.0", "datasets", "sentencepiece", "tokenizers"]   # Tables 6-7
+ds2 = ["torchaudio", "librosa", "soundfile", "omegaconf", "hydra-core",
+       "pytorch-lightning", "torchmetrics", "levenshtein", "sox", "matplotlib"]  # Fig. 3(c)
+figures = ["matplotlib"]
+mamba = ["nibabel", "mamba-ssm", "causal-conv1d"]                         # Fig. 3(d), MambaMIM
+ffcv = ["ffcv"]                                                            # optional fast loader
+all = ["tg-gating[triton,vision,llm,ds2,figures]"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2607.03148"
+Checkpoints = "https://huggingface.co/msabih/rethinking-neural-nonlinearity-as-gating"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tg*", "kernels*", "models*", "conversion*", "baseline*"]
+exclude = ["experiments*", "data*", "figures*", "scripts*", "assets*"]

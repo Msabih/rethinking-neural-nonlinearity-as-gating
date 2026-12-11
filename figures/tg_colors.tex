@@ -1,0 +1,146 @@
+% ============================================================================
+% Colour scheme for the figures of "Rethinking Neural Nonlinearity as Gating"
+% ============================================================================
+% Change the 7 primary colors below to instantly update ALL figures.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% PRIMARY PALETTE - Wong 2011 Colorblind-Friendly (Nature Methods)
+% ----------------------------------------------------------------------------
+\definecolor{TGColor1}{HTML}{0072B2}   % Blue
+\definecolor{TGColor2}{HTML}{E69F00}   % Orange
+\definecolor{TGColor3}{HTML}{009E73}   % Bluish Green
+\definecolor{TGColor4}{HTML}{CC79A7}   % Reddish Purple
+\definecolor{TGColor5}{HTML}{56B4E9}   % Sky Blue
+\definecolor{TGColor6}{HTML}{D55E00}   % Vermillion
+\definecolor{TGColor7}{HTML}{F0E442}   % Yellow
+
+% Series colours used by Fig. 3 (figures/fig3_complexity_expressiveness.tex)
+\colorlet{relu_color}{TGColor1}      % ReLU / standard LSTM
+\colorlet{module_color}{TGColor2}    % TG_W, K=2
+\colorlet{perconn_color}{TGColor3}   % TG_S, K=2
+\colorlet{k3_color}{TGColor4}        % TG_W, K=3
+\definecolor{const_color}{HTML}{990000} % TG_A (constant family), K=2
+
+% ----------------------------------------------------------------------------
+% dusty commented: Previous Dusty Muted Palette
+% ----------------------------------------------------------------------------
+% \definecolor{TGColor1}{HTML}{7080A8}   % Dusty Blue
+% \definecolor{TGColor2}{HTML}{C97B72}   % Dusty Rose
+% \definecolor{TGColor3}{HTML}{C8B070}   % Dusty Gold
+% \definecolor{TGColor4}{HTML}{9966AA}   % Mauve
+% \definecolor{TGColor5}{HTML}{88A878}   % Sage Mist
+% \definecolor{TGColor6}{HTML}{80A8A8}   % Hazy Teal
+% \definecolor{TGColor7}{HTML}{C07850}   % Burnt Sienna
+
+% ----------------------------------------------------------------------------
+% GRAYS
+% ----------------------------------------------------------------------------
+\definecolor{TGGray1}{RGB}{204,204,204}  % Grid gray (light)
+\definecolor{TGGray2}{RGB}{176,176,176}  % Medium-light gray
+\definecolor{TGGray3}{RGB}{128,128,128}  % Medium gray
+\definecolor{TGGray4}{RGB}{244,244,244}  % Very light gray (background)
+
+% ----------------------------------------------------------------------------
+% FILL BLENDS (colour!N mixed with white) — for TikZ fill backgrounds
+% ----------------------------------------------------------------------------
+\colorlet{TGColor1Fill}{TGColor1!25}
+\colorlet{TGColor2Fill}{TGColor2!30}
+\colorlet{TGColor3Fill}{TGColor3!30}
+\colorlet{TGColor4Fill}{TGColor4!30}
+\colorlet{TGColor5Fill}{TGColor5!30}
+\colorlet{TGColor6Fill}{TGColor6!25}
+\colorlet{TGColor7Fill}{TGColor7!55}
+\colorlet{TGColorIO}{black!10}
+
+% ----------------------------------------------------------------------------
+% TIKZPLOTLIB COMPATIBILITY (auto-generated figures use color0, color1, etc.)
+% ----------------------------------------------------------------------------
+\colorlet{color0}{TGColor1}
+\colorlet{color1}{TGColor2}
+\colorlet{color2}{TGColor3}
+\colorlet{color3}{TGColor4}
+\colorlet{color4}{TGColor5}
+\colorlet{color5}{TGColor6}
+\colorlet{color6}{TGColor7}
+
+% Gray aliases for tikzplotlib
+\colorlet{darkgray176}{TGGray2}
+\colorlet{lightgray204}{TGGray1}
+\colorlet{whitesmoke244}{TGGray4}
+\colorlet{darkgray}{TGGray2}
+\colorlet{lightgray}{TGGray1}
+
+% ============================================================================
+% CUSTOM HALF-FILLED MARKERS (for B&W scatter plot distinction)
+% ============================================================================
+% Half-filled circle (left half filled)
+\pgfdeclareplotmark{halfcircle}{%
+  \pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}
+  \pgfusepath{stroke}
+  \pgfpathmoveto{\pgfpointorigin}
+  \pgfpatharc{90}{270}{\pgfplotmarksize}
+  \pgfpathclose
+  \pgfusepath{fill}
+}
+
+% Half-filled square (left half filled)
+\pgfdeclareplotmark{halfsquare}{%
+  \pgfpathrectangle
+    {\pgfpoint{-\pgfplotmarksize}{-\pgfplotmarksize}}
+    {\pgfpoint{2\pgfplotmarksize}{2\pgfplotmarksize}}
+  \pgfusepath{stroke}
+  \pgfpathrectangle
+    {\pgfpoint{-\pgfplotmarksize}{-\pgfplotmarksize}}
+    {\pgfpoint{\pgfplotmarksize}{2\pgfplotmarksize}}
+  \pgfusepath{fill}
+}
+
+% ============================================================================
+% CYCLE LISTS - Edit here to change ALL plots!
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% BAR PATTERNS (for B&W printing compatibility)
+% ----------------------------------------------------------------------------
+% Requires: \usetikzlibrary{patterns}
+\pgfplotscreateplotcyclelist{tg barplot patterns}{
+  {fill=TGColor1, draw=black},
+  {fill=TGColor2, draw=black, postaction={pattern=north east lines, pattern color=white}},
+  {fill=TGColor3, draw=black, postaction={pattern=dots, pattern color=black!40}},
+  {fill=TGColor4, draw=black, postaction={pattern=crosshatch, pattern color=white}},
+  {fill=TGColor5, draw=black, postaction={pattern=horizontal lines, pattern color=white}},
+  {fill=TGColor6, draw=black, postaction={pattern=north west lines, pattern color=black!40}},
+  {fill=TGColor7, draw=black, postaction={pattern=grid, pattern color=white}},
+}
+
+% ----------------------------------------------------------------------------
+% LINE PLOTS (with distinct markers & dashes)
+% ----------------------------------------------------------------------------
+\pgfplotscreateplotcyclelist{tg lineplot}{
+  {line width=1.2pt, solid, color=TGColor1, mark=*, mark size=2.5, mark options={solid,draw=white}},
+  {line width=1.2pt, solid, color=TGColor2, mark=square*, mark size=2.5, mark options={solid,draw=white}},
+  {line width=1.2pt, solid, color=TGColor3, mark=triangle*, mark size=3, mark options={solid,draw=white}},
+  {line width=1.2pt, solid, color=TGColor4, mark=diamond*, mark size=3, mark options={solid,draw=white}},
+  {line width=1.2pt, solid, color=TGColor5, mark=pentagon*, mark size=3, mark options={solid,draw=white}},
+  {line width=1.2pt, dashed, color=TGColor1, mark=o, mark size=2.5, mark options={solid}},
+  {line width=1.2pt, dashed, color=TGColor2, mark=square, mark size=2.5, mark options={solid}},
+  {line width=1.2pt, dotted, color=TGColor3, mark=triangle, mark size=3, mark options={solid}},
+}
+
+% ----------------------------------------------------------------------------
+% SCATTER PLOTS (markers only, no lines)
+% ----------------------------------------------------------------------------
+\pgfplotscreateplotcyclelist{tg scatter}{
+  {only marks, color=TGColor1, mark=*, mark size=3},
+  {only marks, color=TGColor2, mark=square*, mark size=3},
+  {only marks, color=TGColor3, mark=triangle*, mark size=3.5},
+  {only marks, color=TGColor4, mark=diamond*, mark size=3.5},
+  {only marks, color=TGColor5, mark=pentagon*, mark size=3},
+  {only marks, color=TGColor6, mark=o, mark size=3},
+  {only marks, color=TGColor7, mark=x, mark size=3.5},
+}
+
+% ============================================================================
+% END - Change colors above to affect ALL plots!
+% ============================================================================

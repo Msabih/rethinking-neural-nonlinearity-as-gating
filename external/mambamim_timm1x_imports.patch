@@ -1,0 +1,50 @@
+diff --git a/models/MambaMIM.py b/models/MambaMIM.py
+index ae785e6..9c8e815 100644
+--- a/models/MambaMIM.py
++++ b/models/MambaMIM.py
+@@ -4,7 +4,7 @@ from typing import List
+ import sys
+ import torch
+ import torch.nn as nn
+-from timm.models.layers import trunc_normal_
++from timm.layers import trunc_normal_
+ 
+ import models.encoder as encoder
+ from models.decoder import LightDecoder
+diff --git a/models/__init__.py b/models/__init__.py
+index 5e93a64..9186eab 100644
+--- a/models/__init__.py
++++ b/models/__init__.py
+@@ -1,6 +1,6 @@
+ import torch
+ from timm.loss import SoftTargetCrossEntropy
+-from timm.models.layers import drop
++from timm.layers import drop
+ 
+ 
+ from models.network.hymamba import Encoder
+diff --git a/models/decoder.py b/models/decoder.py
+index 58d1b4a..fca77ae 100644
+--- a/models/decoder.py
++++ b/models/decoder.py
+@@ -3,7 +3,7 @@ from typing import List
+ 
+ import torch
+ import torch.nn as nn
+-from timm.models.layers import trunc_normal_
++from timm.layers import trunc_normal_
+ 
+ 
+ class UNetBlock(nn.Module):
+diff --git a/models/encoder.py b/models/encoder.py
+index a01e0a8..34ee9df 100644
+--- a/models/encoder.py
++++ b/models/encoder.py
+@@ -1,6 +1,6 @@
+ import torch
+ import torch.nn as nn
+-from timm.models.layers import DropPath
++from timm.layers import DropPath
+ 
+ _cur_active: torch.Tensor = None  # B1fff
+ 
